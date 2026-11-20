@@ -1946,6 +1946,10 @@ html[lang="ar"] .floating-whatsapp-btn {
   .card-price-tag {
     padding: 0.35rem 0.85rem;
   }
+  .card-compare-toggle {
+    padding: 0.35rem 0.75rem;
+    font-size: 0.78rem;
+  }
 
   .features-grid {
     grid-template-columns: 1fr;
@@ -2011,4 +2015,183 @@ html[lang="ar"] .floating-whatsapp-btn {
     right: auto;
     left: 1.25rem;
   }
+}
+
+/* ==========================================================================
+   Property Compare & PDF Brochure Enhancements
+   ========================================================================== */
+.card-compare-toggle {
+  position: absolute;
+  bottom: 1rem;
+  right: 1rem;
+  z-index: 5;
+  background: rgba(8, 11, 18, 0.82);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: var(--radius-pill);
+  padding: 0.42rem 0.95rem;
+  color: #e2e8f0;
+  font-size: 0.82rem;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  cursor: pointer;
+  transition: var(--transition-fast);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+}
+
+html[lang="ar"] .card-compare-toggle {
+  right: auto;
+  left: 1rem;
+}
+
+.card-compare-toggle i {
+  font-size: 0.88rem;
+  color: var(--gold-light);
+  transition: var(--transition-fast);
+}
+
+.card-compare-toggle:hover {
+  background: rgba(18, 24, 38, 0.95);
+  color: #fff;
+  border-color: var(--gold-primary);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.55), 0 0 12px rgba(212, 175, 55, 0.35);
+}
+
+.card-compare-toggle:hover i {
+  color: var(--gold-primary);
+}
+
+.card-compare-toggle.active {
+  background: linear-gradient(135deg, var(--gold-primary) 0%, var(--gold-dark) 100%);
+  color: #0b0f19;
+  border-color: var(--gold-light);
+  font-weight: 600;
+  box-shadow: 0 6px 22px rgba(212, 175, 55, 0.6);
+  transform: translateY(-2px);
+}
+
+.card-compare-toggle.active i {
+  color: #0b0f19;
+}
+
+/* Floating Compare Bar */
+.floating-compare-bar {
+  position: fixed;
+  bottom: 1.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 999;
+  width: 90%;
+  max-width: 680px;
+  background: rgba(12, 16, 26, 0.92);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--gold-border);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.65), var(--gold-glow);
+  border-radius: var(--radius-pill);
+  padding: 0.75rem 1.5rem;
+  animation: slideUpFade 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.compare-bar-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.compare-badge-circle {
+  width: 28px;
+  height: 28px;
+  background: var(--gold-gradient);
+  color: #0c101a;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 0.85rem;
+}
+
+.btn-text-link {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  text-decoration: underline;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+
+.btn-text-link:hover {
+  color: #ef4444;
+}
+
+/* Compare Modal Table */
+.compare-modal-container {
+  max-width: 1100px;
+  width: 95vw;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.compare-table-wrapper {
+  overflow-x: auto;
+  margin-top: 1rem;
+}
+
+.compare-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: start;
+}
+
+.compare-table th,
+.compare-table td {
+  padding: 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 0.9rem;
+}
+
+.compare-table th {
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--gold-light);
+  font-weight: 700;
+  min-width: 160px;
+}
+
+.compare-prop-head {
+  text-align: center;
+  position: relative;
+  min-width: 220px;
+  vertical-align: top;
+}
+
+.compare-prop-img {
+  width: 100%;
+  height: 130px;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+  margin-bottom: 0.75rem;
+}
+
+.compare-cell-best {
+  background: rgba(212, 175, 55, 0.12) !important;
+  color: var(--gold-light) !important;
+  font-weight: 700 !important;
+  position: relative;
+}
+
+.compare-cell-best::after {
+  content: ' ★';
+  color: var(--gold-primary);
+  font-size: 0.85rem;
+}
+
+@keyframes slideUpFade {
+  from { opacity: 0; transform: translate(-50%, 20px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
 }

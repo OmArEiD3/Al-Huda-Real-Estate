@@ -8,6 +8,7 @@ const state = {
   properties: [],
   filteredProperties: [],
   wishlist: JSON.parse(localStorage.getItem('alhuda_wishlist') || '[]'),
+  compareList: JSON.parse(localStorage.getItem('alhuda_compare') || '[]'),
   selectedProperty: null,
   selectedPropertyMedia: [],
   activeGalleryIndex: 0,
@@ -68,6 +69,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initEventListeners();
   fetchProperties();
   updateWishlistUI();
+  updateCompareUI();
   initMortgageCalculator();
   initHeaderScroll();
 });
@@ -79,6 +81,7 @@ window.addEventListener('alhuda_language_changed', () => {
     updateModalContent(state.selectedProperty);
   }
   updateWishlistUI();
+  updateCompareUI();
   calculateMortgage();
 });
 
@@ -161,6 +164,7 @@ function renderFeaturedProperties() {
 
 function createPropertyCardHTML(prop) {
   const isWishlisted = state.wishlist.includes(prop.id);
+  const isCompared = state.compareList.includes(prop.id);
   const title = getPropText(prop.title);
   const desc = getPropText(prop.description);
   const district = getPropText(prop.location?.district);
@@ -196,7 +200,7 @@ function createPropertyCardHTML(prop) {
 
         <button class="card-wishlist-toggle ${isWishlisted ? 'active' : ''}" 
                 onclick="toggleWishlist('${prop.id}', event)" 
-                title="${t('btn_add_to_wishlist')}">
+                title="${isWishlisted ? t('btn_remove_from_wishlist') : t('btn_add_to_wishlist')}">
           <i class="${isWishlisted ? 'fas' : 'far'} fa-heart"></i>
         </button>
 
@@ -204,6 +208,14 @@ function createPropertyCardHTML(prop) {
         <div class="card-price-tag">
           <div class="card-price-amount">${formatPrice(prop.price)}</div>
         </div>
+
+        <!-- Distinct Compare Toggle Button in Opposite Bottom Corner -->
+        <button class="card-compare-toggle ${isCompared ? 'active' : ''}" 
+                onclick="toggleCompare('${prop.id}', event)" 
+                title="${isCompared ? t('btn_remove_from_compare') : t('btn_add_to_compare')}">
+          <i class="fas fa-balance-scale"></i>
+          <span>${t('nav_compare') || 'مقارنة'}</span>
+        </button>
       </div>
 
       <div class="card-body">
@@ -817,3 +829,273 @@ function toggleMobileNav() {
     document.body.style.overflow = !isActive ? 'hidden' : '';
   }
 }
+
+// ==========================================================================
+// Property Comparison Engine (Side-by-Side Sheikh Zayed Comparison)
+// ==========================================================================
+function toggleCompare(propId, e) {
+  if (e) e.stopPropagation();
+
+  const idx = state.compareList.indexOf(propId);
+  if (idx > -1) {
+    state.compareList.splice(idx, 1);
+    showToast(t('btn_remove_from_compare') + ' ✓', 'info');
+  } else {
+    if (state.compareList.length >= 4) {
+      alert(t('compare_max_alert') || 'You can compare up to 4 properties.');
+      return;
+    }
+    state.compareList.push(propId);
+    showToast(t('btn_add_to_compare') + ' ⚖️', 'gold');
+  }
+
+  localStorage.setItem('alhuda_compare', JSON.stringify(state.compareList));
+  updateCompareUI();
+  renderProperties();
+}
+
+function clearCompareList() {
+  state.compareList = [];
+  localStorage.setItem('alhuda_compare', JSON.stringify([]));
+  updateCompareUI();
+  renderProperties();
+  closeModals();
+}
+
+function updateCompareUI() {
+  const count = state.compareList.length;
+  const badge = document.getElementById('compareBadgeCount');
+  const bar = document.getElementById('floatingCompareBar');
+  const barCount = document.getElementById('compareBarCount');
+  const barText = document.getElementById('compareBarText');
+
+  if (badge) {
+    badge.textContent = count;
+    badge.style.display = count > 0 ? 'flex' : 'none';
+  }
+
+  if (bar) {
+    bar.style.display = count > 0 ? 'block' : 'none';
+  }
+
+  if (barCount) barCount.textContent = count;
+  if (barText) barText.textContent = t('compare_bar_title', { count });
+}
+
+function openCompareModal() {
+  const modal = document.getElementById('compareModal');
+  const container = document.getElementById('compareTableWrapper');
+  if (!modal || !container) return;
+
+  if (state.compareList.length === 0) {
+    container.innerHTML = `
+      <div style="text-align: center; padding: 3rem; background: var(--bg-card); border-radius: var(--radius-md);">
+        <i class="fas fa-balance-scale" style="font-size: 3rem; color: var(--gold-primary); margin-bottom: 1rem; opacity: 0.5;"></i>
+        <h4 style="font-size: 1.15rem; margin-bottom: 0.5rem;">${t('compare_empty')}</h4>
+      </div>
+    `;
+    modal.classList.add('active');
+    document.body.style.overflow = 'hidden';
+    return;
+  }
+
+  const comparedProps = state.properties.filter(p => state.compareList.includes(p.id));
+
+  // Find best values
+  const prices = comparedProps.map(p => Number(p.price) || 0).filter(Boolean);
+  const areas = comparedProps.map(p => Number(p.specs?.area_sqm) || 0).filter(Boolean);
+  const minPrice = prices.length ? Math.min(...prices) : null;
+  const maxArea = areas.length ? Math.max(...areas) : null;
+
+  let tableHtml = `
+    <table class="compare-table">
+      <thead>
+        <tr>
+          <th>${t('modal_details_title') || 'المواصفة'}</th>
+          ${comparedProps.map(p => {
+            const title = getPropText(p.title);
+            const media = getPropertyThumbnail(p);
+            return `
+              <th class="compare-prop-head">
+                <button class="btn-text-link" style="position: absolute; top: 0.5rem; right: 0.5rem; color: #ef4444;" onclick="toggleCompare('${p.id}')">
+                  <i class="fas fa-times-circle"></i>
+                </button>
+                <img src="${media}" alt="${title}" class="compare-prop-img" />
+                <div style="font-size: 0.95rem; font-weight: 700; line-height: 1.3; margin-bottom: 0.5rem;">${title}</div>
+                <button class="btn-luxury" style="padding: 0.35rem 0.85rem; font-size: 0.8rem; width: 100%;" onclick="openPropertyModal('${p.id}')">
+                  ${t('btn_view_details')}
+                </button>
+              </th>
+            `;
+          }).join('')}
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th>${t('filter_price_label')}</th>
+          ${comparedProps.map(p => {
+            const isBest = Number(p.price) === minPrice && prices.length > 1;
+            return `<td class="${isBest ? 'compare-cell-best' : ''}">${formatPrice(p.price)}</td>`;
+          }).join('')}
+        </tr>
+        <tr>
+          <th>${t('spec_area')}</th>
+          ${comparedProps.map(p => {
+            const isBest = Number(p.specs?.area_sqm) === maxArea && areas.length > 1;
+            return `<td class="${isBest ? 'compare-cell-best' : ''}">${p.specs?.area_sqm || 0} ${t('spec_sqm')}</td>`;
+          }).join('')}
+        </tr>
+        <tr>
+          <th>${t('spec_bedrooms')}</th>
+          ${comparedProps.map(p => `<td>${p.specs?.bedrooms || 0} ${t('spec_bedrooms')}</td>`).join('')}
+        </tr>
+        <tr>
+          <th>${t('spec_bathrooms')}</th>
+          ${comparedProps.map(p => `<td>${p.specs?.bathrooms || 0} ${t('spec_bathrooms')}</td>`).join('')}
+        </tr>
+        <tr>
+          <th>${t('filter_city_label')}</th>
+          ${comparedProps.map(p => `<td>${getPropText(p.location?.district)}</td>`).join('')}
+        </tr>
+        <tr>
+          <th>${t('filter_type_label')}</th>
+          ${comparedProps.map(p => `<td>${p.type || 'Villa'}</td>`).join('')}
+        </tr>
+        <tr>
+          <th>${t('modal_amenities_title')}</th>
+          ${comparedProps.map(p => `<td>${Array.isArray(p.amenities) && p.amenities.length ? p.amenities.join(', ') : '—'}</td>`).join('')}
+        </tr>
+      </tbody>
+    </table>
+  `;
+
+  container.innerHTML = tableHtml;
+  modal.classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+
+// ==========================================================================
+// Property PDF Brochure Generator (Al Huda Luxury PDF)
+// ==========================================================================
+async function exportCurrentPropertyPDF() {
+  if (!state.selectedProperty) return;
+  const prop = state.selectedProperty;
+  const btn = document.getElementById('modalPdfBtn');
+  const originalText = btn ? btn.innerHTML : '';
+
+  try {
+    if (btn) {
+      btn.innerHTML = `<i class="fas fa-spinner fa-spin"></i> ${t('btn_exporting_pdf') || 'جاري التحضير...'}`;
+      btn.disabled = true;
+    }
+
+    const title = getPropText(prop.title);
+    const desc = getPropText(prop.description);
+    const district = getPropText(prop.location?.district);
+    const media = getPropertyThumbnail(prop);
+    const currentLang = currentLanguage || 'ar';
+    const isRtl = currentLang === 'ar';
+
+    const pdfContainer = document.createElement('div');
+    pdfContainer.dir = isRtl ? 'rtl' : 'ltr';
+    pdfContainer.style.cssText = `
+      position: fixed; left: -9999px; top: -9999px; width: 800px;
+      background: #ffffff; color: #111827; font-family: 'Cairo', Arial, sans-serif;
+      padding: 40px; border-radius: 12px;
+    `;
+
+    pdfContainer.innerHTML = `
+      <div style="border-bottom: 2px solid #d4af37; padding-bottom: 15px; margin-bottom: 25px; display: flex; justify-content: space-between; align-items: center;">
+        <div>
+          <h1 style="font-size: 24px; font-weight: 800; color: #0b1329; margin: 0;">عقارات الهدى | AL HUDA REAL ESTATE</h1>
+          <p style="font-size: 13px; color: #d4af37; margin: 4px 0 0 0; font-weight: 600;">فخامة التملك في مدينة الشيخ زايد - مصر</p>
+        </div>
+        <div style="text-align: ${isRtl ? 'left' : 'right'}; font-size: 12px; color: #6b7280;">
+          <p style="margin: 0;">+20 100 000 9999</p>
+          <p style="margin: 0;">info@alhuda-zayed.com</p>
+        </div>
+      </div>
+
+      <div style="margin-bottom: 20px; border-radius: 10px; overflow: hidden; height: 320px;">
+        <img src="${media}" style="width: 100%; height: 100%; object-fit: cover;" alt="${title}" />
+      </div>
+
+      <div style="margin-bottom: 20px;">
+        <span style="background: #fef3c7; color: #92400e; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 700;">
+          📍 ${district} • مدينة الشيخ زايد
+        </span>
+        <h2 style="font-size: 22px; font-weight: 800; color: #0f172a; margin: 10px 0;">${title}</h2>
+        <div style="font-size: 22px; font-weight: 800; color: #b45309; margin: 10px 0;">
+          ${formatPrice(prop.price)}
+        </div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 25px; background: #f8fafc; padding: 16px; border-radius: 8px; border: 1px solid #e2e8f0;">
+        <div style="text-align: center;">
+          <div style="font-size: 11px; color: #64748b;">${t('spec_bedrooms')}</div>
+          <div style="font-size: 16px; font-weight: 700; color: #0f172a; margin-top: 4px;">${prop.specs?.bedrooms || 0}</div>
+        </div>
+        <div style="text-align: center;">
+          <div style="font-size: 11px; color: #64748b;">${t('spec_bathrooms')}</div>
+          <div style="font-size: 16px; font-weight: 700; color: #0f172a; margin-top: 4px;">${prop.specs?.bathrooms || 0}</div>
+        </div>
+        <div style="text-align: center;">
+          <div style="font-size: 11px; color: #64748b;">${t('spec_area')}</div>
+          <div style="font-size: 16px; font-weight: 700; color: #0f172a; margin-top: 4px;">${prop.specs?.area_sqm || 0} م²</div>
+        </div>
+        <div style="text-align: center;">
+          <div style="font-size: 11px; color: #64748b;">${t('spec_floors')}</div>
+          <div style="font-size: 16px; font-weight: 700; color: #0f172a; margin-top: 4px;">${prop.specs?.floors || 1}</div>
+        </div>
+      </div>
+
+      <div style="margin-bottom: 20px;">
+        <h3 style="font-size: 15px; font-weight: 700; color: #0f172a; margin-bottom: 8px; border-bottom: 1px solid #e2e8f0; padding-bottom: 6px;">
+          ${t('modal_details_title')}
+        </h3>
+        <p style="font-size: 13px; line-height: 1.8; color: #334155; margin: 0;">${desc}</p>
+      </div>
+
+      ${Array.isArray(prop.amenities) && prop.amenities.length ? `
+        <div style="margin-bottom: 25px;">
+          <h3 style="font-size: 15px; font-weight: 700; color: #0f172a; margin-bottom: 8px; border-bottom: 1px solid #e2e8f0; padding-bottom: 6px;">
+            ${t('modal_amenities_title')}
+          </h3>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+            ${prop.amenities.map(a => `<span style="background: #f1f5f9; color: #334155; font-size: 12px; padding: 4px 10px; border-radius: 6px;">✓ ${a}</span>`).join('')}
+          </div>
+        </div>
+      ` : ''}
+
+      <div style="border-top: 2px solid #d4af37; padding-top: 15px; margin-top: 30px; text-align: center; font-size: 11px; color: #94a3b8;">
+        شركة عقارات الهدى - فرع مدينة الشيخ زايد | جميع الحقوق محفوظة © 2026
+      </div>
+    `;
+
+    document.body.appendChild(pdfContainer);
+
+    if (window.html2pdf) {
+      await window.html2pdf().set({
+        margin: 10,
+        filename: `AlHuda-Property-${prop.id}.pdf`,
+        image: { type: 'jpeg', quality: 0.98 },
+        html2canvas: { scale: 2, useCORS: true },
+        jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+      }).from(pdfContainer).save();
+      showToast('تم تحميل البروشور بنجاح ✓', 'success');
+    } else {
+      window.print();
+    }
+
+    pdfContainer.remove();
+  } catch (err) {
+    console.error('Failed to export PDF:', err);
+    showToast('تعذر تحميل الـ PDF، يرجى المحاولة مرة أخرى', 'error');
+  } finally {
+    if (btn) {
+      btn.innerHTML = originalText;
+      btn.disabled = false;
+    }
+  }
+}
+

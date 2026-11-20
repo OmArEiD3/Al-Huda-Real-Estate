@@ -16,6 +16,9 @@
 
   <!-- Main Luxury Stylesheet -->
   <link rel="stylesheet" href="css/style.css" />
+
+  <!-- html2pdf.js for Property PDF Brochures -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 </head>
 <body>
 
@@ -57,6 +60,12 @@
         <button class="header-wishlist-btn" onclick="toggleWishlistDrawer()" title="المفضلة" data-i18n-title="nav_wishlist">
           <i class="fas fa-heart"></i>
           <span id="wishlistBadgeCount" class="wishlist-badge-count" style="display: none;">0</span>
+        </button>
+
+        <!-- Compare Properties Button -->
+        <button class="header-wishlist-btn header-compare-btn" onclick="openCompareModal()" title="مقارنة العقارات" data-i18n-title="nav_compare">
+          <i class="fas fa-balance-scale"></i>
+          <span id="compareBadgeCount" class="wishlist-badge-count" style="display: none;">0</span>
         </button>
 
         <!-- Mobile Menu Toggle Button -->
@@ -646,6 +655,11 @@
                 <span data-i18n="btn_request_viewing">طلب معاينة خاصة</span>
               </button>
 
+              <button id="modalPdfBtn" class="btn-outline-gold" style="width: 100%; padding: 0.85rem;" onclick="exportCurrentPropertyPDF()">
+                <i class="fas fa-file-pdf"></i>
+                <span data-i18n="btn_download_pdf">تحميل بروشور PDF</span>
+              </button>
+
               <a id="modalWhatsappBtn" href="#" target="_blank" class="btn-outline-gold" style="width: 100%; padding: 0.85rem; border-color: #25d366; color: #25d366;">
                 <i class="fab fa-whatsapp"></i>
                 <span data-i18n="modal_btn_whatsapp">واتساب مباشر مع المستشار</span>
@@ -761,6 +775,48 @@
           <i class="fas fa-envelope-open-text"></i>
           <span data-i18n="wishlist_request_all">طلب استشارة لجميع المفضلة</span>
         </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       Floating Compare Bottom Bar
+       ======================================================================== -->
+  <div id="floatingCompareBar" class="floating-compare-bar" style="display: none;">
+    <div class="compare-bar-container">
+      <div style="display: flex; align-items: center; gap: 0.75rem;">
+        <span class="compare-badge-circle" id="compareBarCount">0</span>
+        <span id="compareBarText" style="font-weight: 700; color: var(--gold-light); font-size: 0.92rem;">0 عقارات للمقارنة</span>
+      </div>
+      <div style="display: flex; gap: 0.75rem; align-items: center;">
+        <button class="btn-text-link" onclick="clearCompareList()" data-i18n="compare_clear">مسح الكل</button>
+        <button class="btn-luxury" style="padding: 0.5rem 1.25rem; font-size: 0.85rem;" onclick="openCompareModal()">
+          <i class="fas fa-balance-scale"></i>
+          <span data-i18n="compare_bar_btn">قارن الآن</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       Compare Properties Modal
+       ======================================================================== -->
+  <div id="compareModal" class="modal-backdrop">
+    <div class="modal-container compare-modal-container">
+      <button class="modal-close-btn" onclick="closeModals()">
+        <i class="fas fa-times"></i>
+      </button>
+
+      <div style="margin-bottom: 1.5rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 1rem;">
+        <div>
+          <h3 style="font-size: 1.4rem; font-weight: 800; color: var(--gold-primary);" data-i18n="compare_modal_title">مقارنة العقارات في الشيخ زايد</h3>
+          <p style="color: var(--text-secondary); font-size: 0.85rem; margin-top: 0.25rem;">مقارنة تفصيلية للمواصفات والأسعار والمزايا جنباً إلى جنب مع تمييز الأفضل</p>
+        </div>
+        <button class="btn-outline-gold" style="padding: 0.4rem 1rem; font-size: 0.82rem;" onclick="clearCompareList()" data-i18n="compare_clear">مسح الكل</button>
+      </div>
+
+      <div id="compareTableWrapper" class="compare-table-wrapper">
+        <!-- Comparison table injected via JS -->
       </div>
     </div>
   </div>

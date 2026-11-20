@@ -17,12 +17,24 @@ const translations = {
     nav_about: "عن الهدى",
     nav_contact: "تواصل معنا",
     nav_wishlist: "المفضلة",
+    nav_compare: "مقارنة العقارات",
     btn_request_viewing: "طلب معاينة",
     btn_view_details: "تفاصيل العقار",
     btn_call_agent: "اتصال بالوكيل",
     btn_whatsapp: "واتساب مباشر",
     btn_add_to_wishlist: "إضافة للمفضلة",
     btn_remove_from_wishlist: "إزالة من المفضلة",
+    btn_add_to_compare: "إضافة للمقارنة",
+    btn_remove_from_compare: "إزالة من المقارنة",
+    btn_download_pdf: "تحميل بروشور PDF",
+    btn_exporting_pdf: "جاري إنشاء PDF...",
+    compare_modal_title: "مقارنة العقارات في الشيخ زايد",
+    compare_empty: "لم تقم باختيار أي عقارات للمقارنة بعد. يمكنك اختيار حتى 4 عقارات لمقارنتها جنباً إلى جنب.",
+    compare_best: "الأفضل",
+    compare_clear: "مسح الكل",
+    compare_bar_title: "{count} عقارات للمقارنة",
+    compare_bar_btn: "قارن الآن",
+    compare_max_alert: "يمكنك مقارنة 4 عقارات كحد أقصى في آن واحد.",
     btn_share: "مشاركة العقار",
     btn_filter_now: "تطبيق الفلترة",
     btn_reset_filters: "إعادة ضبط",
@@ -290,17 +302,49 @@ const translations = {
     admin_upload_btn_text: "اختيار ملفات من الجهاز",
     admin_upload_url_label: "أو روابط صور وفيديوهات إضافية (رابط واحد في كل سطر)",
 
-    // Admin DB Tools
+    // Admin DB Tools & Restore
     admin_backup_title: "تصدير البيانات (JSON)",
     admin_backup_desc: "قم بتحميل ملف JSON يحتوي على كامل عقارات الشيخ زايد، طلبات المعاينة، والاستفسارات لحفظها كنسخة احتياطية.",
-    admin_backup_btn: "تحميل النسخة الاحتياطية",
+    admin_backup_btn: "تحميل النسخة الاحتياطية (JSON)",
     admin_restore_title: "استعادة البيانات الافتراضية",
     admin_restore_desc: "إعادة ضبط قاعدة البيانات إلى عقارات الشيخ زايد النموذجية.",
     admin_restore_btn: "استعادة البيانات الافتراضية",
+    admin_restore_upload_title: "استيراد نسخة احتياطية من ملف",
+    admin_restore_upload_desc: "اختر ملف JSON محفوظ سابقاً لاسترجاع كافة العقارات والطلبات.",
+    admin_restore_upload_btn: "رفع واسترجاع النسخة",
+
+    // Admin Search, Filters & Export
+    admin_search_props_placeholder: "ابحث بالاسم، الكود، الكمبوند...",
+    admin_search_viewings_placeholder: "ابحث باسم العميل، الهاتف، العقار...",
+    admin_search_inquiries_placeholder: "ابحث بالمرسل، الهاتف، الموضوع...",
+    admin_filter_all_types: "كل الأنواع",
+    admin_filter_all_status: "كل الحالات",
+    admin_export_csv: "تصدير Excel/CSV",
+    admin_pin_title: "بوابة دخول إدارة عقارات الهدى",
+    admin_pin_subtitle: "يرجى إدخال رمز الأمان أو كلمة المرور للمتابعة",
+    admin_pin_placeholder: "رمز الدخول (الافتراضي: 1234)",
+    admin_pin_btn: "تسجيل الدخول الآمن",
+    admin_pin_error: "رمز الدخول غير صحيح! يرجى المحاولة مرة أخرى.",
+    admin_logout_btn: "تسجيل الخروج",
+
+    // Media Manager in Admin Form
+    admin_media_current_title: "الوسائط المرفوعة حالياً للعقار",
+    admin_media_set_cover: "تعيين كغلاف",
+    admin_media_is_cover: "الغلاف الرئيسي",
+    admin_media_delete: "حذف",
+
+    // Smart Share & Mortgage Quick Calc
+    btn_calc_mortgage_short: "احسب القسط الشهري",
+    share_copied: "تم نسخ رابط العقار بنجاح!",
+    share_title: "مشاركة العقار",
 
     // General
     loading: "جاري التحميل...",
-    currency_symbol: "ج.م"
+    currency_symbol: "ج.م",
+    currency_egp: "جنيه (EGP)",
+    currency_usd: "دولار (USD)",
+    currency_sar: "ريال (SAR)",
+    currency_aed: "درهم (AED)"
   },
   en: {
     // Brand & Navigation
@@ -315,12 +359,24 @@ const translations = {
     nav_about: "About Us",
     nav_contact: "Contact Us",
     nav_wishlist: "Wishlist",
+    nav_compare: "Compare Properties",
     btn_request_viewing: "Request Viewing",
     btn_view_details: "View Details",
     btn_call_agent: "Call Consultant",
     btn_whatsapp: "WhatsApp",
     btn_add_to_wishlist: "Add to Wishlist",
     btn_remove_from_wishlist: "Remove",
+    btn_add_to_compare: "Add to Compare",
+    btn_remove_from_compare: "Remove from Compare",
+    btn_download_pdf: "Download PDF Brochure",
+    btn_exporting_pdf: "Generating PDF...",
+    compare_modal_title: "Compare Properties in Sheikh Zayed",
+    compare_empty: "No properties selected for comparison yet. You can select up to 4 properties to compare side-by-side.",
+    compare_best: "Best",
+    compare_clear: "Clear All",
+    compare_bar_title: "{count} properties in comparison",
+    compare_bar_btn: "Compare Now",
+    compare_max_alert: "You can compare up to 4 properties at a time.",
     btn_share: "Share Property",
     btn_filter_now: "Apply Filters",
     btn_reset_filters: "Reset Filters",
@@ -588,22 +644,83 @@ const translations = {
     admin_upload_btn_text: "Select Files from Computer",
     admin_upload_url_label: "Or additional image/video URLs (one per line)",
 
-    // Admin DB Tools
+    // Admin DB Tools & Restore
     admin_backup_title: "Export Database (JSON)",
     admin_backup_desc: "Download a full JSON backup of all Sheikh Zayed properties, viewing bookings, and customer inquiries.",
-    admin_backup_btn: "Download Backup File",
+    admin_backup_btn: "Download Backup File (JSON)",
     admin_restore_title: "Restore Default Data",
     admin_restore_desc: "Reset the database to default Sheikh Zayed seed listings.",
     admin_restore_btn: "Restore Default Database",
+    admin_restore_upload_title: "Restore Database from File",
+    admin_restore_upload_desc: "Upload a previously downloaded JSON backup file to restore listings and leads.",
+    admin_restore_upload_btn: "Upload & Restore",
+
+    // Admin Search, Filters & Export
+    admin_search_props_placeholder: "Search title, ID, compound...",
+    admin_search_viewings_placeholder: "Search client name, phone, property...",
+    admin_search_inquiries_placeholder: "Search sender, phone, message...",
+    admin_filter_all_types: "All Types",
+    admin_filter_all_status: "All Statuses",
+    admin_export_csv: "Export Excel/CSV",
+    admin_pin_title: "Al Huda Executive Security Gate",
+    admin_pin_subtitle: "Please enter your VIP admin passcode to proceed",
+    admin_pin_placeholder: "Enter PIN (Default: 1234)",
+    admin_pin_btn: "Secure Sign In",
+    admin_pin_error: "Incorrect PIN code. Please try again.",
+    admin_logout_btn: "Sign Out",
+
+    // Media Manager in Admin Form
+    admin_media_current_title: "Currently Attached Media",
+    admin_media_set_cover: "Set as Cover",
+    admin_media_is_cover: "Main Cover",
+    admin_media_delete: "Delete",
+
+    // Smart Share & Mortgage Quick Calc
+    btn_calc_mortgage_short: "Calculate Monthly Installment",
+    share_copied: "Property link copied to clipboard!",
+    share_title: "Share Property",
 
     // General
     loading: "Loading...",
-    currency_symbol: "EGP"
+    currency_symbol: "EGP",
+    currency_egp: "EGP (ج.م)",
+    currency_usd: "USD ($)",
+    currency_sar: "SAR (ر.س)",
+    currency_aed: "AED (د.إ)"
   }
 };
 
-// Current language state
+// Current language & currency state
 let currentLang = localStorage.getItem('alhuda_lang') || 'ar';
+let currentCurrency = localStorage.getItem('alhuda_currency') || 'EGP';
+
+// Conversion rates relative to base 1 EGP
+const currencyRates = {
+  EGP: 1,
+  USD: 0.0206,   // ~48.5 EGP per USD
+  SAR: 0.0775,   // ~12.9 EGP per SAR
+  AED: 0.0758    // ~13.2 EGP per AED
+};
+
+const currencySymbols = {
+  ar: { EGP: 'ج.م', USD: 'دولار', SAR: 'ر.س', AED: 'د.إ' },
+  en: { EGP: 'EGP', USD: '$', SAR: 'SAR', AED: 'AED' }
+};
+
+/**
+ * Set active currency
+ */
+function setCurrency(currency) {
+  if (!currencyRates[currency]) currency = 'EGP';
+  currentCurrency = currency;
+  localStorage.setItem('alhuda_currency', currency);
+
+  document.querySelectorAll('.currency-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.currency === currency);
+  });
+
+  window.dispatchEvent(new CustomEvent('alhuda_currency_changed', { detail: { currency } }));
+}
 
 /**
  * Get translated text for a key
@@ -660,17 +777,28 @@ function setLanguage(lang) {
 }
 
 /**
- * Format Price strictly in Egyptian Pounds (EGP / ج.م) with localized thousands separators
+ * Format Price with support for selected currency (EGP / USD / SAR / AED)
  */
-function formatPrice(amount) {
-  if (!amount || isNaN(amount)) return `0 ${t('currency_symbol')}`;
+function formatPrice(amountInEGP) {
+  if (!amountInEGP || isNaN(amountInEGP)) {
+    const sym = currencySymbols[currentLang]?.[currentCurrency] || currentCurrency;
+    return `0 ${sym}`;
+  }
 
-  const symbol = t('currency_symbol');
-  const formattedNumber = new Intl.NumberFormat(currentLang === 'ar' ? 'ar-EG' : 'en-EG', {
+  const rate = currencyRates[currentCurrency] || 1;
+  const converted = Math.round(amountInEGP * rate);
+  const sym = currencySymbols[currentLang]?.[currentCurrency] || currentCurrency;
+
+  const locale = currentLang === 'ar' ? 'ar-EG' : 'en-US';
+  const formattedNumber = new Intl.NumberFormat(locale, {
     maximumFractionDigits: 0
-  }).format(Math.round(amount));
+  }).format(converted);
 
-  return `${formattedNumber} ${symbol}`;
+  if (currentCurrency === 'USD' && currentLang === 'en') {
+    return `$${formattedNumber}`;
+  }
+
+  return `${formattedNumber} ${sym}`;
 }
 
 /**
@@ -682,7 +810,7 @@ function getPropText(obj) {
   return obj[currentLang] || obj.ar || obj.en || '';
 }
 
-// Initialise language on load
+// Initialise language & currency on load
 document.addEventListener('DOMContentLoaded', () => {
   setLanguage(currentLang);
 });

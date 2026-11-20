@@ -66,9 +66,14 @@ app.use(morgan('dev'));
 app.use(express.json({ limit: '50mb' }));
 app.use(express.urlencoded({ extended: true, limit: '50mb' }));
 
-// Serve static frontend files and uploads
-app.use(express.static(path.join(__dirname, 'public')));
-app.use('/uploads', express.static(UPLOADS_DIR));
+// Serve static frontend files and uploads with caching
+app.use(express.static(path.join(__dirname, 'public'), { maxAge: '1h' }));
+app.use('/uploads', express.static(UPLOADS_DIR, { maxAge: '7d' }));
+
+// Favicon endpoint fallback
+app.get('/favicon.ico', (req, res) => {
+  res.sendFile(path.join(__dirname, 'public', 'favicon.svg'));
+});
 
 // Helper: Read Database
 function readDB() {
@@ -453,6 +458,48 @@ app.post('/api/reset', (req, res) => {
     return res.json({ success: true, message: 'Database reset to default Sheikh Zayed seed.' });
   }
   res.status(500).json({ success: false, message: 'Seed backup file not found.' });
+});
+
+// 16. POST /api/restore - Restore Database from Uploaded Backup
+app.post('/api/restore', (req, res) => {
+  try {
+    const backupData = req.body;
+    if (!backupData || !Array.isArray(backupData.properties)) {
+      return res.status(400).json({
+        success: false,
+        message: 'Invalid backup file format. Must contain a properties array.'
+      });
+    }
+
+    const validData = {
+      properties: Array.isArray(backupData.properties) ? backupData.properties : [],
+      viewings: Array.isArray(backupData.viewings) ? backupData.viewings : [],
+      inquiries: Array.isArray(backupData.inquiries) ? backupData.inquiries : []
+    };
+
+    writeDB(validData);
+    return res.json({
+      success: true,
+      message: `Database restored successfully (${validData.properties.length} properties, ${validData.viewings.length} viewings, ${validData.inquiries.length} inquiries).`
+    });
+  } catch (err) {
+    console.error('Restore database error:', err);
+    return res.status(500).json({ success: false, message: 'Failed to restore database: ' + err.message });
+  }
+});
+
+// Fallback 404 for undefined API routes
+app.use('/api', (req, res) => {
+  res.status(404).json({ success: false, message: 'API endpoint not found' });
+});
+
+// Global Error Handler
+app.use((err, req, res, next) => {
+  console.error('Unhandled server error:', err);
+  res.status(500).json({
+    success: false,
+    message: err.message || 'Internal Server Error'
+  });
 });
 
 // Start Server

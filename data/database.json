@@ -685,6 +685,22 @@
   ],
   "viewings": [
     {
+      "id": "view-1788455460242",
+      "property_id": "prop-zayed-1",
+      "property_title": {
+        "ar": "طلب معاينة عام بالشيخ زايد",
+        "en": "General Zayed Viewing"
+      },
+      "client_name": "Test Client",
+      "client_phone": "+201001234567",
+      "client_email": "test@alhuda.eg",
+      "preferred_time": "12:00",
+      "viewing_mode": "in-person",
+      "notes": "",
+      "status": "pending",
+      "created_at": "2026-09-03T17:11:00.242Z"
+    },
+    {
       "id": "view-501",
       "property_id": "prop-zayed-101",
       "property_title": {
@@ -721,6 +737,16 @@
     }
   ],
   "inquiries": [
+    {
+      "id": "inq-1788455460252",
+      "name": "Inquiry Client",
+      "email": "client@alhuda.eg",
+      "phone": "+201009876543",
+      "subject": "Consultation",
+      "message": "Looking for a villa in Allegria",
+      "status": "new",
+      "created_at": "2026-09-03T17:11:00.252Z"
+    },
     {
       "id": "inq-901",
       "name": "المستشار أيمن عبدالفتاح",
