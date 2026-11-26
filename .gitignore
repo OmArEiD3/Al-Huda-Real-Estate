@@ -1,0 +1,28 @@
+﻿venv/
+.venv/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+!.env.example
+
+# Dependencies
+node_modules/
+dist/
+
+# Build artifacts
+.tsbuildinfo
+*.tsbuildinfo
+
+# Uploaded media files (large binary files)
+public/uploads/
+
+# Vite cache
+.vite/
+
+# Local database (optional - comment out if you want to track it)
+# data/database.json
+
+# OS files
+.DS_Store
+Thumbs.db
