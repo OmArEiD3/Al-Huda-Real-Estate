@@ -1,6 +1,222 @@
 {
   "properties": [
     {
+      "id": "prop-zayed-1787855925111",
+      "title": {
+        "ar": "فيلا مستقلة فاخرة - الحي 11 الشيخ زايد",
+        "en": "Signature Standalone Villa - District 11 Sheikh Zayed"
+      },
+      "description": {
+        "ar": "فيلا مستقلة راقية بتشطيب ممتاز في الحي 11 بمدينة الشيخ زايد، تتميز بحديقة خاصة وموقع هادئ قريب من الخدمات والمحاور الرئيسية.",
+        "en": "Prime standalone villa with premium finishes in District 11, Sheikh Zayed City, featuring a landscaped garden in a serene enclave close to main arterial roads."
+      },
+      "price": 14500000,
+      "currency": "EGP",
+      "type": "villa",
+      "status": "for-sale",
+      "location": {
+        "city": {
+          "ar": "مدينة الشيخ زايد",
+          "en": "Sheikh Zayed City"
+        },
+        "district": {
+          "ar": "District 11",
+          "en": "District 11"
+        },
+        "country": {
+          "ar": "مصر",
+          "en": "Egypt"
+        },
+        "address": {
+          "ar": "District 11",
+          "en": "District 11"
+        }
+      },
+      "specs": {
+        "bedrooms": 4,
+        "bathrooms": 4,
+        "area_sqm": 340,
+        "area_sqft": 3660,
+        "floors": 3
+      },
+      "amenities": [],
+      "images": [
+        "/uploads/alhuda-_______20_11_10742588_______20250406_201126-1787855925080-445838752.jpg",
+        "/uploads/alhuda-aefb93925a880b7d809da3fdbb70dbac-1787855925081-677642385.jpg"
+      ],
+      "videos": [],
+      "featured": false,
+      "badge": {
+        "ar": "فيلا فاخرة",
+        "en": "Prime Villa"
+      },
+      "created_at": "2026-08-27T18:38:45.111Z"
+    },
+    {
+      "id": "prop-zayed-1787852793598",
+      "title": {
+        "ar": "شقة فندقية راقية - الحي 11 المجاورة الأولى",
+        "en": "Deluxe Modern Apartment - District 11 First Enclave"
+      },
+      "description": {
+        "ar": "شقة سكنية مميزة بتشطيب سوبر لوكس وإطلالة مفتوحة في الحي 11 المجاورة الأولى بالشيخ زايد بالقرب من المراكز التجارية والخدمات.",
+        "en": "Exclusive luxury apartment with contemporary finishes and open views in District 11 First Enclave, Sheikh Zayed City, adjacent to retail and lifestyle centers."
+      },
+      "type": "apartment",
+      "status": "for-sale",
+      "price": 4800000,
+      "currency": "EGP",
+      "location": {
+        "city": {
+          "ar": "مدينة الشيخ زايد",
+          "en": "Sheikh Zayed City"
+        },
+        "district": {
+          "ar": "District 11",
+          "en": "District 11"
+        },
+        "country": {
+          "ar": "مصر",
+          "en": "Egypt"
+        },
+        "address": {
+          "ar": "District 11",
+          "en": "District 11"
+        }
+      },
+      "specs": {
+        "bedrooms": 3,
+        "bathrooms": 2,
+        "area_sqm": 175,
+        "area_sqft": 1884,
+        "floors": 3
+      },
+      "amenities": [
+        "private_garden",
+        "fitted_kitchen"
+      ],
+      "images": [
+        "https://images.unsplash.com/photo-1600585154340-be6161a56a0c"
+      ],
+      "featured": false,
+      "badge": {
+        "ar": "عرض مميز",
+        "en": "Special Offer"
+      },
+      "created_at": "2026-08-27T17:46:33.598Z",
+      "updated_at": "2026-08-27T17:50:29.296Z"
+    },
+    {
+      "id": "prop-zayed-1787849450428",
+      "title": {
+        "ar": "فيلا تاون هاوس مفروشة بالكامل - كمبوند ويست تاون سوديك",
+        "en": "Designer Furnished Townhouse - Westown Sodic Zayed"
+      },
+      "description": {
+        "ar": "تاون هاوس مفروش بالكامل بأرقى الديكورات في ويست تاون سوديك الشيخ زايد.",
+        "en": "Fully furnished modern townhouse in Westown Sodic Sheikh Zayed."
+      },
+      "type": "townhouse",
+      "status": "furnished-rent",
+      "price": 85000,
+      "currency": "EGP",
+      "location": {
+        "city": {
+          "ar": "مدينة الشيخ زايد",
+          "en": "Sheikh Zayed City"
+        },
+        "district": {
+          "ar": "ويست تاون سوديك",
+          "en": "Westown Sodic"
+        },
+        "country": {
+          "ar": "مصر",
+          "en": "Egypt"
+        },
+        "address": {
+          "ar": "",
+          "en": ""
+        }
+      },
+      "specs": {
+        "bedrooms": 3,
+        "bathrooms": 4,
+        "area_sqm": 290,
+        "area_sqft": 3122,
+        "floors": 2
+      },
+      "amenities": [
+        "smart_home",
+        "private_garden",
+        "clubhouse",
+        "security_24_7"
+      ],
+      "images": [
+        "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1600&q=85"
+      ],
+      "featured": true,
+      "badge": {
+        "ar": "مفروش سوبر لوكس",
+        "en": "Super Lux Furnished"
+      },
+      "created_at": "2026-08-27T16:50:50.428Z"
+    },
+    {
+      "id": "prop-zayed-1787848840498",
+      "title": {
+        "ar": "تاون هاوس كورنر راقي للبيع - ويست تاون سوديك",
+        "en": "Executive Corner Townhouse for Sale - Westown Sodic Zayed"
+      },
+      "description": {
+        "ar": "تاون هاوس مميز على ناصية بموقع هادئ في كمبوند ويست تاون سوديك بالشيخ زايد مع حديقة واسعة وتشطيب عصري متكامل.",
+        "en": "Prime corner townhouse for sale in Westown Sodic, Sheikh Zayed City, featuring an expansive private garden and full modern finishes."
+      },
+      "type": "townhouse",
+      "status": "for-sale",
+      "price": 16800000,
+      "currency": "EGP",
+      "location": {
+        "city": {
+          "ar": "مدينة الشيخ زايد",
+          "en": "Sheikh Zayed City"
+        },
+        "district": {
+          "ar": "ويست تاون سوديك",
+          "en": "Westown Sodic"
+        },
+        "country": {
+          "ar": "مصر",
+          "en": "Egypt"
+        },
+        "address": {
+          "ar": "",
+          "en": ""
+        }
+      },
+      "specs": {
+        "bedrooms": 3,
+        "bathrooms": 4,
+        "area_sqm": 290,
+        "area_sqft": 3122,
+        "floors": 2
+      },
+      "amenities": [
+        "smart_home",
+        "private_garden",
+        "clubhouse",
+        "security_24_7"
+      ],
+      "images": [
+        "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1600&q=85"
+      ],
+      "featured": true,
+      "badge": {
+        "ar": "تاون هاوس للبيع",
+        "en": "Prime For Sale"
+      },
+      "created_at": "2026-08-27T16:40:40.498Z"
+    },
+    {
       "id": "prop-zayed-101",
       "title": {
         "ar": "فيلا مستقلة فاخرة - كمبوند أليجريا الشيخ زايد",
@@ -15,10 +231,22 @@
       "price": 48000000,
       "currency": "EGP",
       "location": {
-        "city": { "ar": "مدينة الشيخ زايد", "en": "Sheikh Zayed City" },
-        "district": { "ar": "كمبوند أليجريا (Allegria)", "en": "Allegria Golf Compound" },
-        "country": { "ar": "مصر", "en": "Egypt" },
-        "address": { "ar": "كمبوند أليجريا سوديك، الشيخ زايد", "en": "Allegria Sodic, Sheikh Zayed" }
+        "city": {
+          "ar": "مدينة الشيخ زايد",
+          "en": "Sheikh Zayed City"
+        },
+        "district": {
+          "ar": "كمبوند أليجريا (Allegria)",
+          "en": "Allegria Golf Compound"
+        },
+        "country": {
+          "ar": "مصر",
+          "en": "Egypt"
+        },
+        "address": {
+          "ar": "كمبوند أليجريا سوديك، الشيخ زايد",
+          "en": "Allegria Sodic, Sheikh Zayed"
+        }
       },
       "specs": {
         "bedrooms": 6,
@@ -43,7 +271,10 @@
         "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1600&q=85"
       ],
       "featured": true,
-      "badge": { "ar": "إطلالة مباشرة على الجولف", "en": "Prime Golf View" },
+      "badge": {
+        "ar": "إطلالة مباشرة على الجولف",
+        "en": "Prime Golf View"
+      },
       "created_at": "2026-02-15T10:00:00Z"
     },
     {
@@ -61,10 +292,22 @@
       "price": 185000,
       "currency": "EGP",
       "location": {
-        "city": { "ar": "مدينة الشيخ زايد", "en": "Sheikh Zayed City" },
-        "district": { "ar": "بيفرلي هيلز (Beverly Hills)", "en": "Beverly Hills Zayed" },
-        "country": { "ar": "مصر", "en": "Egypt" },
-        "address": { "ar": "مجاورة 4، بيفرلي هيلز، الشيخ زايد", "en": "Zone 4, Beverly Hills, Sheikh Zayed" }
+        "city": {
+          "ar": "مدينة الشيخ زايد",
+          "en": "Sheikh Zayed City"
+        },
+        "district": {
+          "ar": "بيفرلي هيلز (Beverly Hills)",
+          "en": "Beverly Hills Zayed"
+        },
+        "country": {
+          "ar": "مصر",
+          "en": "Egypt"
+        },
+        "address": {
+          "ar": "مجاورة 4، بيفرلي هيلز، الشيخ زايد",
+          "en": "Zone 4, Beverly Hills, Sheikh Zayed"
+        }
       },
       "specs": {
         "bedrooms": 5,
@@ -87,7 +330,10 @@
         "https://images.unsplash.com/photo-1600566752355-35792bedcfea?auto=format&fit=crop&w=1600&q=85"
       ],
       "featured": true,
-      "badge": { "ar": "مفروش بالكامل VIP", "en": "Fully Furnished VIP" },
+      "badge": {
+        "ar": "مفروش بالكامل VIP",
+        "en": "Fully Furnished VIP"
+      },
       "created_at": "2026-02-18T14:30:00Z"
     },
     {
@@ -105,10 +351,22 @@
       "price": 31500000,
       "currency": "EGP",
       "location": {
-        "city": { "ar": "مدينة الشيخ زايد", "en": "Sheikh Zayed City" },
-        "district": { "ar": "أبراج زد (Zed Towers)", "en": "Zed Towers" },
-        "country": { "ar": "مصر", "en": "Egypt" },
-        "address": { "ar": "أبراج زد بارك، الشيخ زايد", "en": "Zed Park Towers, Sheikh Zayed" }
+        "city": {
+          "ar": "مدينة الشيخ زايد",
+          "en": "Sheikh Zayed City"
+        },
+        "district": {
+          "ar": "أبراج زد (Zed Towers)",
+          "en": "Zed Towers"
+        },
+        "country": {
+          "ar": "مصر",
+          "en": "Egypt"
+        },
+        "address": {
+          "ar": "أبراج زد بارك، الشيخ زايد",
+          "en": "Zed Park Towers, Sheikh Zayed"
+        }
       },
       "specs": {
         "bedrooms": 4,
@@ -132,7 +390,10 @@
         "https://images.unsplash.com/photo-1600573472550-8090b5e0745e?auto=format&fit=crop&w=1600&q=85"
       ],
       "featured": true,
-      "badge": { "ar": "إطلالة على زد بارك", "en": "Zed Park View" },
+      "badge": {
+        "ar": "إطلالة على زد بارك",
+        "en": "Zed Park View"
+      },
       "created_at": "2026-02-20T09:15:00Z"
     },
     {
@@ -150,10 +411,22 @@
       "price": 70000,
       "currency": "EGP",
       "location": {
-        "city": { "ar": "مدينة الشيخ زايد", "en": "Sheikh Zayed City" },
-        "district": { "ar": "ويست تاون سوديك (Westown)", "en": "Westown Sodic" },
-        "country": { "ar": "مصر", "en": "Egypt" },
-        "address": { "ar": "سوديك ويست، الشيخ زايد", "en": "Sodic West, Sheikh Zayed" }
+        "city": {
+          "ar": "مدينة الشيخ زايد",
+          "en": "Sheikh Zayed City"
+        },
+        "district": {
+          "ar": "ويست تاون سوديك (Westown)",
+          "en": "Westown Sodic"
+        },
+        "country": {
+          "ar": "مصر",
+          "en": "Egypt"
+        },
+        "address": {
+          "ar": "سوديك ويست، الشيخ زايد",
+          "en": "Sodic West, Sheikh Zayed"
+        }
       },
       "specs": {
         "bedrooms": 3,
@@ -173,7 +446,10 @@
         "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1600&q=85"
       ],
       "featured": false,
-      "badge": { "ar": "إيجار عادي مميز", "en": "Prime Regular Rent" },
+      "badge": {
+        "ar": "إيجار عادي مميز",
+        "en": "Prime Regular Rent"
+      },
       "created_at": "2026-02-21T11:40:00Z"
     },
     {
@@ -191,10 +467,22 @@
       "price": 75000000,
       "currency": "EGP",
       "location": {
-        "city": { "ar": "مدينة الشيخ زايد", "en": "Sheikh Zayed City" },
-        "district": { "ar": "كمبوند الكرمة (Karma 4)", "en": "Karma 4 Zayed" },
-        "country": { "ar": "مصر", "en": "Egypt" },
-        "address": { "ar": "منطقة القصور، الكرمة 4، الشيخ زايد", "en": "Palaces Area, Karma 4, Sheikh Zayed" }
+        "city": {
+          "ar": "مدينة الشيخ زايد",
+          "en": "Sheikh Zayed City"
+        },
+        "district": {
+          "ar": "كمبوند الكرمة (Karma 4)",
+          "en": "Karma 4 Zayed"
+        },
+        "country": {
+          "ar": "مصر",
+          "en": "Egypt"
+        },
+        "address": {
+          "ar": "منطقة القصور، الكرمة 4، الشيخ زايد",
+          "en": "Palaces Area, Karma 4, Sheikh Zayed"
+        }
       },
       "specs": {
         "bedrooms": 7,
@@ -219,7 +507,10 @@
         "https://images.unsplash.com/photo-1600607687644-c7171b42498b?auto=format&fit=crop&w=1600&q=85"
       ],
       "featured": true,
-      "badge": { "ar": "قصر ملكي حصري", "en": "Exclusive Palace" },
+      "badge": {
+        "ar": "قصر ملكي حصري",
+        "en": "Exclusive Palace"
+      },
       "created_at": "2026-02-22T16:20:00Z"
     },
     {
@@ -237,10 +528,22 @@
       "price": 65000,
       "currency": "EGP",
       "location": {
-        "city": { "ar": "مدينة الشيخ زايد", "en": "Sheikh Zayed City" },
-        "district": { "ar": "بالم هيلز زايد (Palm Hills)", "en": "Palm Hills Zayed" },
-        "country": { "ar": "مصر", "en": "Egypt" },
-        "address": { "ar": "بالم هيلز، الشيخ زايد", "en": "Palm Hills, Sheikh Zayed" }
+        "city": {
+          "ar": "مدينة الشيخ زايد",
+          "en": "Sheikh Zayed City"
+        },
+        "district": {
+          "ar": "بالم هيلز زايد (Palm Hills)",
+          "en": "Palm Hills Zayed"
+        },
+        "country": {
+          "ar": "مصر",
+          "en": "Egypt"
+        },
+        "address": {
+          "ar": "بالم هيلز، الشيخ زايد",
+          "en": "Palm Hills, Sheikh Zayed"
+        }
       },
       "specs": {
         "bedrooms": 3,
@@ -261,7 +564,10 @@
         "https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1600&q=85"
       ],
       "featured": false,
-      "badge": { "ar": "مفروش وجاهز للسكن", "en": "Furnished Ready" },
+      "badge": {
+        "ar": "مفروش وجاهز للسكن",
+        "en": "Furnished Ready"
+      },
       "created_at": "2026-02-23T13:00:00Z"
     },
     {
@@ -279,10 +585,22 @@
       "price": 24500000,
       "currency": "EGP",
       "location": {
-        "city": { "ar": "مدينة الشيخ زايد", "en": "Sheikh Zayed City" },
-        "district": { "ar": "بيل في إعمار (Belle Vie)", "en": "Belle Vie Emaar" },
-        "country": { "ar": "مصر", "en": "Egypt" },
-        "address": { "ar": "محور الضبعة، الشيخ زايد الجديدة", "en": "Dabaa Axis, New Zayed" }
+        "city": {
+          "ar": "مدينة الشيخ زايد",
+          "en": "Sheikh Zayed City"
+        },
+        "district": {
+          "ar": "بيل في إعمار (Belle Vie)",
+          "en": "Belle Vie Emaar"
+        },
+        "country": {
+          "ar": "مصر",
+          "en": "Egypt"
+        },
+        "address": {
+          "ar": "محور الضبعة، الشيخ زايد الجديدة",
+          "en": "Dabaa Axis, New Zayed"
+        }
       },
       "specs": {
         "bedrooms": 4,
@@ -302,7 +620,10 @@
         "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1600&q=85"
       ],
       "featured": true,
-      "badge": { "ar": "مشروع إعمار مصر", "en": "Emaar Belle Vie" },
+      "badge": {
+        "ar": "مشروع إعمار مصر",
+        "en": "Emaar Belle Vie"
+      },
       "created_at": "2026-02-24T08:00:00Z"
     },
     {
@@ -320,10 +641,22 @@
       "price": 16800000,
       "currency": "EGP",
       "location": {
-        "city": { "ar": "مدينة الشيخ زايد", "en": "Sheikh Zayed City" },
-        "district": { "ar": "رويال سيتي (Royal City)", "en": "Royal City Zayed" },
-        "country": { "ar": "مصر", "en": "Egypt" },
-        "address": { "ar": "طريق مصر الإسكندرية الصحراوي، الشيخ زايد", "en": "Cairo-Alex Road, Sheikh Zayed" }
+        "city": {
+          "ar": "مدينة الشيخ زايد",
+          "en": "Sheikh Zayed City"
+        },
+        "district": {
+          "ar": "رويال سيتي (Royal City)",
+          "en": "Royal City Zayed"
+        },
+        "country": {
+          "ar": "مصر",
+          "en": "Egypt"
+        },
+        "address": {
+          "ar": "طريق مصر الإسكندرية الصحراوي، الشيخ زايد",
+          "en": "Cairo-Alex Road, Sheikh Zayed"
+        }
       },
       "specs": {
         "bedrooms": 4,
@@ -343,11 +676,30 @@
         "https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=1600&q=85"
       ],
       "featured": false,
-      "badge": { "ar": "حديقة خاصة", "en": "Private Garden" },
+      "badge": {
+        "ar": "حديقة خاصة",
+        "en": "Private Garden"
+      },
       "created_at": "2026-02-25T15:10:00Z"
     }
   ],
   "viewings": [
+    {
+      "id": "view-1788455460242",
+      "property_id": "prop-zayed-1",
+      "property_title": {
+        "ar": "طلب معاينة عام بالشيخ زايد",
+        "en": "General Zayed Viewing"
+      },
+      "client_name": "Test Client",
+      "client_phone": "+201001234567",
+      "client_email": "test@alhuda.eg",
+      "preferred_time": "12:00",
+      "viewing_mode": "in-person",
+      "notes": "",
+      "status": "pending",
+      "created_at": "2026-09-03T17:11:00.242Z"
+    },
     {
       "id": "view-501",
       "property_id": "prop-zayed-101",
@@ -379,11 +731,22 @@
       "preferred_time": "18:00",
       "viewing_mode": "in-person",
       "notes": "طلب معاينة للإيجار المفروش السنوي لعائلة.",
-      "status": "pending",
-      "created_at": "2026-02-27T09:45:00Z"
+      "status": "completed",
+      "created_at": "2026-02-27T09:45:00Z",
+      "updated_at": "2026-08-27T17:16:27.465Z"
     }
   ],
   "inquiries": [
+    {
+      "id": "inq-1788455460252",
+      "name": "Inquiry Client",
+      "email": "client@alhuda.eg",
+      "phone": "+201009876543",
+      "subject": "Consultation",
+      "message": "Looking for a villa in Allegria",
+      "status": "new",
+      "created_at": "2026-09-03T17:11:00.252Z"
+    },
     {
       "id": "inq-901",
       "name": "المستشار أيمن عبدالفتاح",

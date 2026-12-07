@@ -1,19 +1,21 @@
 {
   "name": "al-huda-real-estate",
   "version": "1.0.0",
-  "description": "Al Huda Real Estate Luxury Web Platform & Admin Dashboard",
+  "description": "Al Huda Real Estate Luxury Web Platform & Admin Dashboard - Sheikh Zayed",
   "main": "server.js",
   "type": "commonjs",
   "scripts": {
     "start": "node server.js",
-    "dev": "node --watch server.js"
+    "dev": "node --watch server.js",
+    "cluster": "cross-env CLUSTER=true node server.js"
   },
   "keywords": [
     "real-estate",
     "luxury",
     "bilingual",
     "arabic",
-    "english"
+    "english",
+    "sheikh-zayed"
   ],
   "author": "Al Huda Real Estate",
   "license": "ISC",
@@ -24,4 +26,3 @@
     "multer": "^1.4.5-lts.1"
   }
 }
-

@@ -2,9 +2,16 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-  <title data-i18n="brand_name">عقارات الهدى | Al Huda Real Estate</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#080a0f" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <title data-i18n="brand_name">عقارات الهدى | Al Huda Real Estate - الشيخ زايد</title>
   <meta name="description" content="شركة عقارات الهدى - الوسيط العقاري الرائد للقصور والفلل الفاخرة والشقق المفروشة في أفخم كمبوندات مدينة الشيخ زايد، مصر." />
+  <meta property="og:title" content="عقارات الهدى | Al Huda Real Estate - الشيخ زايد" />
+  <meta property="og:description" content="الوسيط العقاري الرائد للقصور والفلل الفاخرة والشقق المفروشة في أفخم كمبوندات مدينة الشيخ زايد، مصر." />
+  <meta property="og:type" content="website" />
 
   <!-- Google Fonts: Cairo, Tajawal, Outfit, Plus Jakarta Sans, Cinzel -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -15,7 +22,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
 
   <!-- Main Luxury Stylesheet -->
-  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/style.css?v=3.2" />
 
   <!-- html2pdf.js for Property PDF Brochures -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
@@ -239,7 +246,7 @@
 
         <!-- Filter Reset Action -->
         <div class="filter-actions">
-          <button class="btn-outline-gold" onclick="resetFilters()" style="padding: 0.85rem 1.25rem;" title="إعادة ضبط الفلاتر">
+          <button class="btn-outline-gold" onclick="resetFilters()" style="padding: 0.85rem 1.25rem;" title="إعادة ضبط الفلاتر" data-i18n-title="btn_reset_filters" aria-label="Reset Filters">
             <i class="fas fa-undo"></i>
           </button>
         </div>
@@ -313,8 +320,60 @@
       </div>
 
       <div class="properties-controls-bar">
-        <div id="resultsCount" class="properties-count" data-i18n="filter_searching">
-          جاري البحث في عقارات الشيخ زايد...
+        <div class="controls-header-row">
+          <div id="resultsCount" class="properties-count" data-i18n="filter_searching">
+            جاري البحث في عقارات الشيخ زايد...
+          </div>
+          <div class="controls-filter-hint">
+            <i class="fas fa-sliders-h"></i>
+            <span data-i18n="filter_quick_hint">تصفية فورية حسب أرقى كمبوندات الشيخ زايد</span>
+          </div>
+        </div>
+
+        <!-- Compound Quick Filter Strip (Full Width Luxury Horizontal Scroll) -->
+        <div class="mobile-compound-pills-wrapper">
+          <div class="mobile-compound-pills" id="compoundQuickFilters">
+            <button type="button" class="compound-pill active" data-district="all">
+              <i class="fas fa-city"></i>
+              <span data-i18n="filter_city_all">كل كمبوندات زايد</span>
+            </button>
+            <button type="button" class="compound-pill" data-district="أليجريا">
+              <i class="fas fa-gem"></i>
+              <span data-i18n="filter_district_allegria">أليجريا (Allegria)</span>
+            </button>
+            <button type="button" class="compound-pill" data-district="بيفرلي هيلز">
+              <i class="fas fa-crown"></i>
+              <span data-i18n="filter_district_beverly">بيفرلي هيلز</span>
+            </button>
+            <button type="button" class="compound-pill" data-district="أبراج زد">
+              <i class="fas fa-building"></i>
+              <span data-i18n="filter_district_zed">أبراج زد</span>
+            </button>
+            <button type="button" class="compound-pill" data-district="ويست تاون">
+              <i class="fas fa-tree"></i>
+              <span data-i18n="filter_district_westown">ويست تاون</span>
+            </button>
+            <button type="button" class="compound-pill" data-district="بالم هيلز">
+              <i class="fas fa-leaf"></i>
+              <span data-i18n="filter_district_palmhills">بالم هيلز</span>
+            </button>
+            <button type="button" class="compound-pill" data-district="الكرمة">
+              <i class="fas fa-home"></i>
+              <span data-i18n="filter_district_karma">كمبوند الكرمة</span>
+            </button>
+            <button type="button" class="compound-pill" data-district="بيل في">
+              <i class="fas fa-star"></i>
+              <span data-i18n="filter_district_bellevie">بيل في إعمار</span>
+            </button>
+            <button type="button" class="compound-pill" data-district="رويال سيتي">
+              <i class="fas fa-chess-rook"></i>
+              <span data-i18n="filter_district_royal">رويال سيتي</span>
+            </button>
+            <button type="button" class="compound-pill" data-district="الحي 11">
+              <i class="fas fa-map-marker-alt"></i>
+              <span data-i18n="filter_district_d11">الحي 11</span>
+            </button>
+          </div>
         </div>
       </div>
 
@@ -810,7 +869,7 @@
       <div style="margin-bottom: 1.5rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 1rem;">
         <div>
           <h3 style="font-size: 1.4rem; font-weight: 800; color: var(--gold-primary);" data-i18n="compare_modal_title">مقارنة العقارات في الشيخ زايد</h3>
-          <p style="color: var(--text-secondary); font-size: 0.85rem; margin-top: 0.25rem;">مقارنة تفصيلية للمواصفات والأسعار والمزايا جنباً إلى جنب مع تمييز الأفضل</p>
+          <p style="color: var(--text-secondary); font-size: 0.85rem; margin-top: 0.25rem;" data-i18n="compare_modal_subtitle">مقارنة تفصيلية للمواصفات والأسعار والمزايا جنباً إلى جنب مع تمييز الأفضل</p>
         </div>
         <button class="btn-outline-gold" style="padding: 0.4rem 1rem; font-size: 0.82rem;" onclick="clearCompareList()" data-i18n="compare_clear">مسح الكل</button>
       </div>
@@ -824,12 +883,12 @@
   <!-- ========================================================================
        Floating Direct WhatsApp Button
        ======================================================================== -->
-  <a href="https://wa.me/201000009999?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D8%B9%D9%82%D8%A7%D8%B1%D8%A7%D8%AA%20%D8%A7%D9%84%D9%87%D8%AF%D9%89%20%D8%A8%D8%A7%D9%84%D8%B4%D9%8A%D8%AE%20%D8%B2%D8%A7%D9%8A%D8%AF%D8%8C%20%D8%A3%D9%88%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D8%B9%D9%82%D8%A7%D8%B1%D8%A7%D8%AA%20%D8%A7%D9%84%D9%85%D8%AA%D8%A7%D8%AD%D8%A9." target="_blank" class="floating-whatsapp-btn" title="تواصل مباشر عبر الواتساب">
+  <a href="https://wa.me/201000009999?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D8%B9%D9%82%D8%A7%D8%B1%D8%A7%D8%AA%20%D8%A7%D9%84%D9%87%D8%AF%D9%89%20%D8%A8%D8%A7%D9%84%D8%B4%D9%8A%D8%AE%20%D8%B2%D8%A7%D9%8A%D8%AF%D8%8C%20%D8%A3%D9%88%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D8%B9%D9%82%D8%A7%D8%B1%D8%A7%D8%AA%20%D8%A7%D9%84%D9%85%D8%AA%D8%A7%D8%AD%D8%A9." target="_blank" class="floating-whatsapp-btn" title="تواصل مباشر عبر الواتساب" data-i18n-title="btn_whatsapp" aria-label="WhatsApp Contact">
     <i class="fab fa-whatsapp"></i>
   </a>
 
   <!-- Scripts -->
-  <script src="js/i18n.js"></script>
-  <script src="js/app.js"></script>
+  <script src="js/i18n.js?v=3.2"></script>
+  <script src="js/app.js?v=3.2"></script>
 </body>
 </html>

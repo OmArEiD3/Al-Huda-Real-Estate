@@ -18,6 +18,9 @@ const translations = {
     nav_contact: "تواصل معنا",
     nav_wishlist: "المفضلة",
     nav_compare: "مقارنة العقارات",
+    card_compare_short: "مقارنة",
+    filter_quick_hint: "تصفية فورية حسب أرقى كمبوندات الشيخ زايد",
+    filter_district_d11: "الحي 11",
     btn_request_viewing: "طلب معاينة",
     btn_view_details: "تفاصيل العقار",
     btn_call_agent: "اتصال بالوكيل",
@@ -29,6 +32,7 @@ const translations = {
     btn_download_pdf: "تحميل بروشور PDF",
     btn_exporting_pdf: "جاري إنشاء PDF...",
     compare_modal_title: "مقارنة العقارات في الشيخ زايد",
+    compare_modal_subtitle: "مقارنة تفصيلية للمواصفات والأسعار والمزايا جنباً إلى جنب مع تمييز الأفضل",
     compare_empty: "لم تقم باختيار أي عقارات للمقارنة بعد. يمكنك اختيار حتى 4 عقارات لمقارنتها جنباً إلى جنب.",
     compare_best: "الأفضل",
     compare_clear: "مسح الكل",
@@ -38,6 +42,14 @@ const translations = {
     btn_share: "مشاركة العقار",
     btn_filter_now: "تطبيق الفلترة",
     btn_reset_filters: "إعادة ضبط",
+    card_photos_count: "{count} صور",
+    card_video_tour: "فيديو",
+    mobile_quick_filters: "كمبوندات الشيخ زايد المميزة",
+    admin_quick_view: "معاينة سريعة",
+    admin_view_live: "عرض بالموقع الحي",
+    admin_toggle_featured: "تبديل التميز",
+    admin_select_compound: "اختر كمبوند بالشيخ زايد",
+    admin_quick_badge: "شارة سريعة",
     btn_explore_portfolio: "استكشف محفظة زايد",
     btn_schedule_consultation: "حجز استشارة خاصة",
     btn_submit_booking: "تأكيد طلب المعاينة",
@@ -360,6 +372,9 @@ const translations = {
     nav_contact: "Contact Us",
     nav_wishlist: "Wishlist",
     nav_compare: "Compare Properties",
+    card_compare_short: "Compare",
+    filter_quick_hint: "Instant filter by top Zayed compounds",
+    filter_district_d11: "District 11",
     btn_request_viewing: "Request Viewing",
     btn_view_details: "View Details",
     btn_call_agent: "Call Consultant",
@@ -371,6 +386,7 @@ const translations = {
     btn_download_pdf: "Download PDF Brochure",
     btn_exporting_pdf: "Generating PDF...",
     compare_modal_title: "Compare Properties in Sheikh Zayed",
+    compare_modal_subtitle: "Side-by-side detailed comparison of specs, prices, and exclusive features with best-value highlights",
     compare_empty: "No properties selected for comparison yet. You can select up to 4 properties to compare side-by-side.",
     compare_best: "Best",
     compare_clear: "Clear All",
@@ -380,6 +396,14 @@ const translations = {
     btn_share: "Share Property",
     btn_filter_now: "Apply Filters",
     btn_reset_filters: "Reset Filters",
+    card_photos_count: "{count} Photos",
+    card_video_tour: "Video Tour",
+    mobile_quick_filters: "Top Sheikh Zayed Compounds",
+    admin_quick_view: "Quick View",
+    admin_view_live: "View on Live Site",
+    admin_toggle_featured: "Toggle Featured",
+    admin_select_compound: "Select Sheikh Zayed Compound",
+    admin_quick_badge: "Quick Badge",
     btn_explore_portfolio: "Explore Zayed Portfolio",
     btn_schedule_consultation: "Private Consultation",
     btn_submit_booking: "Confirm Viewing Request",
@@ -690,37 +714,14 @@ const translations = {
   }
 };
 
-// Current language & currency state
+// Current language & currency state (Base: Egyptian Pound EGP / ج.م)
 let currentLang = localStorage.getItem('alhuda_lang') || 'ar';
-let currentCurrency = localStorage.getItem('alhuda_currency') || 'EGP';
-
-// Conversion rates relative to base 1 EGP
-const currencyRates = {
-  EGP: 1,
-  USD: 0.0206,   // ~48.5 EGP per USD
-  SAR: 0.0775,   // ~12.9 EGP per SAR
-  AED: 0.0758    // ~13.2 EGP per AED
-};
+let currentCurrency = 'EGP';
 
 const currencySymbols = {
-  ar: { EGP: 'ج.م', USD: 'دولار', SAR: 'ر.س', AED: 'د.إ' },
-  en: { EGP: 'EGP', USD: '$', SAR: 'SAR', AED: 'AED' }
+  ar: { EGP: 'ج.م' },
+  en: { EGP: 'EGP' }
 };
-
-/**
- * Set active currency
- */
-function setCurrency(currency) {
-  if (!currencyRates[currency]) currency = 'EGP';
-  currentCurrency = currency;
-  localStorage.setItem('alhuda_currency', currency);
-
-  document.querySelectorAll('.currency-btn').forEach(btn => {
-    btn.classList.toggle('active', btn.dataset.currency === currency);
-  });
-
-  window.dispatchEvent(new CustomEvent('alhuda_currency_changed', { detail: { currency } }));
-}
 
 /**
  * Get translated text for a key
@@ -777,28 +778,20 @@ function setLanguage(lang) {
 }
 
 /**
- * Format Price with support for selected currency (EGP / USD / SAR / AED)
+ * Format Price strictly and elegantly in Egyptian Pounds (EGP / ج.م)
  */
 function formatPrice(amountInEGP) {
   if (!amountInEGP || isNaN(amountInEGP)) {
-    const sym = currencySymbols[currentLang]?.[currentCurrency] || currentCurrency;
-    return `0 ${sym}`;
+    return currentLang === 'ar' ? '0 ج.م' : '0 EGP';
   }
 
-  const rate = currencyRates[currentCurrency] || 1;
-  const converted = Math.round(amountInEGP * rate);
-  const sym = currencySymbols[currentLang]?.[currentCurrency] || currentCurrency;
-
+  const num = Math.round(Number(amountInEGP));
   const locale = currentLang === 'ar' ? 'ar-EG' : 'en-US';
   const formattedNumber = new Intl.NumberFormat(locale, {
     maximumFractionDigits: 0
-  }).format(converted);
+  }).format(num);
 
-  if (currentCurrency === 'USD' && currentLang === 'en') {
-    return `$${formattedNumber}`;
-  }
-
-  return `${formattedNumber} ${sym}`;
+  return currentLang === 'ar' ? `${formattedNumber} ج.م` : `${formattedNumber} EGP`;
 }
 
 /**

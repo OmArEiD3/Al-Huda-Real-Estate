@@ -3,14 +3,14 @@
     {
       "id": "prop-zayed-1787855925111",
       "title": {
-        "ar": "الحي11",
-        "en": "District 11"
+        "ar": "فيلا مستقلة فاخرة - الحي 11 الشيخ زايد",
+        "en": "Signature Standalone Villa - District 11 Sheikh Zayed"
       },
       "description": {
-        "ar": "",
-        "en": ""
+        "ar": "فيلا مستقلة راقية بتشطيب ممتاز في الحي 11 بمدينة الشيخ زايد، تتميز بحديقة خاصة وموقع هادئ قريب من الخدمات والمحاور الرئيسية.",
+        "en": "Prime standalone villa with premium finishes in District 11, Sheikh Zayed City, featuring a landscaped garden in a serene enclave close to main arterial roads."
       },
-      "price": 10000,
+      "price": 14500000,
       "currency": "EGP",
       "type": "villa",
       "status": "for-sale",
@@ -33,10 +33,10 @@
         }
       },
       "specs": {
-        "bedrooms": 3,
+        "bedrooms": 4,
         "bathrooms": 4,
-        "area_sqm": 80,
-        "area_sqft": 861,
+        "area_sqm": 340,
+        "area_sqft": 3660,
         "floors": 3
       },
       "amenities": [],
@@ -47,24 +47,24 @@
       "videos": [],
       "featured": false,
       "badge": {
-        "ar": "",
-        "en": ""
+        "ar": "فيلا فاخرة",
+        "en": "Prime Villa"
       },
       "created_at": "2026-08-27T18:38:45.111Z"
     },
     {
       "id": "prop-zayed-1787852793598",
       "title": {
-        "ar": "الحي11",
-        "en": "District 11"
+        "ar": "شقة فندقية راقية - الحي 11 المجاورة الأولى",
+        "en": "Deluxe Modern Apartment - District 11 First Enclave"
       },
       "description": {
-        "ar": "مجاوره اولي",
-        "en": ""
+        "ar": "شقة سكنية مميزة بتشطيب سوبر لوكس وإطلالة مفتوحة في الحي 11 المجاورة الأولى بالشيخ زايد بالقرب من المراكز التجارية والخدمات.",
+        "en": "Exclusive luxury apartment with contemporary finishes and open views in District 11 First Enclave, Sheikh Zayed City, adjacent to retail and lifestyle centers."
       },
       "type": "apartment",
       "status": "for-sale",
-      "price": 1000,
+      "price": 4800000,
       "currency": "EGP",
       "location": {
         "city": {
@@ -86,9 +86,9 @@
       },
       "specs": {
         "bedrooms": 3,
-        "bathrooms": 1,
-        "area_sqm": 70,
-        "area_sqft": 753,
+        "bathrooms": 2,
+        "area_sqm": 175,
+        "area_sqft": 1884,
         "floors": 3
       },
       "amenities": [
@@ -164,16 +164,16 @@
     {
       "id": "prop-zayed-1787848840498",
       "title": {
-        "ar": "فيلا تاون هاوس مفروشة بالكامل - كمبوند ويست تاون سوديك",
-        "en": "Designer Furnished Townhouse - Westown Sodic Zayed"
+        "ar": "تاون هاوس كورنر راقي للبيع - ويست تاون سوديك",
+        "en": "Executive Corner Townhouse for Sale - Westown Sodic Zayed"
       },
       "description": {
-        "ar": "تاون هاوس مفروش بالكامل بأرقى الديكورات في ويست تاون سوديك الشيخ زايد.",
-        "en": "Fully furnished modern townhouse in Westown Sodic Sheikh Zayed."
+        "ar": "تاون هاوس مميز على ناصية بموقع هادئ في كمبوند ويست تاون سوديك بالشيخ زايد مع حديقة واسعة وتشطيب عصري متكامل.",
+        "en": "Prime corner townhouse for sale in Westown Sodic, Sheikh Zayed City, featuring an expansive private garden and full modern finishes."
       },
       "type": "townhouse",
-      "status": "furnished-rent",
-      "price": 85000,
+      "status": "for-sale",
+      "price": 16800000,
       "currency": "EGP",
       "location": {
         "city": {
@@ -211,8 +211,8 @@
       ],
       "featured": true,
       "badge": {
-        "ar": "مفروش سوبر لوكس",
-        "en": "Super Lux Furnished"
+        "ar": "تاون هاوس للبيع",
+        "en": "Prime For Sale"
       },
       "created_at": "2026-08-27T16:40:40.498Z"
     },

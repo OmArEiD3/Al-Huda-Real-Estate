@@ -1,28 +1,36 @@
-﻿venv/
+# Python virtual environments & cache
+venv/
 .venv/
 __pycache__/
 *.py[cod]
+
+# Environment & secrets
 .env
 .env.*
 !.env.example
 
-# Dependencies
+# Node dependencies & build output
 node_modules/
 dist/
-
-# Build artifacts
-.tsbuildinfo
+.vite/
 *.tsbuildinfo
 
-# Uploaded media files (large binary files)
-public/uploads/
-
-# Vite cache
-.vite/
-
-# Local database (optional - comment out if you want to track it)
-# data/database.json
-
-# OS files
+# Logs & OS artifacts
+*.log
+npm-debug.log*
 .DS_Store
 Thumbs.db
+
+# Workspace / agent / legacy artifacts
+.agents/
+.conversation/
+artifacts/
+src/
+vite.config.ts
+test_upload_img.jpg
+
+# User-uploaded runtime media (keep .gitkeep & seeded sample uploads)
+public/uploads/*
+!public/uploads/.gitkeep
+!public/uploads/alhuda-_______20_11_10742588_______20250406_201126-1787855925080-445838752.jpg
+!public/uploads/alhuda-aefb93925a880b7d809da3fdbb70dbac-1787855925081-677642385.jpg

@@ -2,8 +2,10 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title data-i18n="admin_title">لوحة التحكم | Al Huda Real Estate</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#080a0f" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <title data-i18n="admin_title">لوحة التحكم | Al Huda Real Estate - الشيخ زايد</title>
   <meta name="description" content="لوحة تحكم إدارة شركة عقارات الهدى - إدارة عقارات الشيخ زايد، الإيجار المفروش، وطلبات المعاينة." />
 
   <!-- Google Fonts -->
@@ -15,8 +17,8 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
 
   <!-- Stylesheets -->
-  <link rel="stylesheet" href="css/style.css" />
-  <link rel="stylesheet" href="css/admin.css" />
+  <link rel="stylesheet" href="css/style.css?v=3.2" />
+  <link rel="stylesheet" href="css/admin.css?v=3.2" />
 </head>
 <body>
 
@@ -187,14 +189,43 @@
              ================================================================ -->
         <section id="viewProperties" class="admin-view-section">
           <div class="admin-card-panel">
-            <div class="panel-header">
+                        <div class="panel-header">
               <h3 class="panel-title">
                 <i class="fas fa-building" style="color: var(--admin-gold);"></i>
                 <span data-i18n="admin_tab_properties">إدارة عقارات الشيخ زايد</span>
               </h3>
-              <button class="btn-luxury" style="padding: 0.5rem 1.2rem; font-size: 0.82rem;" onclick="openAddPropertyModal()">
+              <button class="btn-luxury" style="padding: 0.5rem 1.2rem; font-size: 0.82rem;"
+                onclick="openAddPropertyModal()">
                 <i class="fas fa-plus"></i> <span data-i18n="admin_add_property">+ إضافة عقار</span>
               </button>
+            </div>
+
+            <!-- Instant Search & Multi-Filter Toolbar -->
+            <div class="admin-toolbar-row">
+              <div class="admin-search-wrapper">
+                <i class="fas fa-search"></i>
+                <input type="text" id="adminPropSearch" class="admin-input-sm" placeholder="ابحث بالاسم، الكود، أو الكمبوند..." data-i18n-placeholder="admin_search_props_placeholder" />
+              </div>
+              <div class="admin-toolbar-filters">
+                <select id="adminCompoundFilter" class="admin-select-sm">
+                  <option value="all" data-i18n="filter_city_all">كل كمبوندات زايد</option>
+                  <option value="أليجريا">أليجريا (Allegria Golf)</option>
+                  <option value="بيفرلي هيلز">بيفرلي هيلز (Beverly Hills)</option>
+                  <option value="أبراج زد">أبراج زد (Zed Towers)</option>
+                  <option value="ويست تاون">ويست تاون سوديك (Westown)</option>
+                  <option value="بالم هيلز">بالم هيلز زايد (Palm Hills)</option>
+                  <option value="الكرمة">كمبوند الكرمة (Karma)</option>
+                  <option value="بيل في">بيل في إعمار (Belle Vie)</option>
+                  <option value="رويال سيتي">رويال سيتي (Royal City)</option>
+                  <option value="الحي 11">الحي 11 (District 11)</option>
+                </select>
+                <div class="admin-status-tabs" id="adminStatusTabs">
+                  <button type="button" class="admin-status-tab active" data-status="all" data-i18n="filter_tab_all">الكل</button>
+                  <button type="button" class="admin-status-tab" data-status="for-sale" data-i18n="filter_tab_sale">للبيع</button>
+                  <button type="button" class="admin-status-tab" data-status="for-rent" data-i18n="filter_tab_rent">إيجار عادي</button>
+                  <button type="button" class="admin-status-tab" data-status="furnished-rent" data-i18n="filter_tab_furnished">إيجار مفروش</button>
+                </div>
+              </div>
             </div>
 
             <div class="table-responsive">
@@ -396,6 +427,25 @@
           </div>
         </div>
 
+        <!-- Sheikh Zayed Compound Quick-Picker -->
+        <div class="admin-form-group" style="margin-bottom: 0.75rem;">
+          <label class="admin-form-label">
+            <i class="fas fa-map-marked-alt" style="color: var(--admin-gold);"></i>
+            <span data-i18n="admin_select_compound">اختر كمبوند بالشيخ زايد (تعبئة تلقائية فورية)</span>
+          </label>
+          <div class="admin-preset-chips" id="compoundPresetChips">
+            <button type="button" class="preset-chip" data-ar="أليجريا جولف" data-en="Allegria Golf">أليجريا (Allegria)</button>
+            <button type="button" class="preset-chip" data-ar="بيفرلي هيلز" data-en="Beverly Hills">بيفرلي هيلز</button>
+            <button type="button" class="preset-chip" data-ar="أبراج زد" data-en="Zed Towers">أبراج زد</button>
+            <button type="button" class="preset-chip" data-ar="ويست تاون سوديك" data-en="Westown Sodic">ويست تاون</button>
+            <button type="button" class="preset-chip" data-ar="بالم هيلز زايد" data-en="Palm Hills Zayed">بالم هيلز</button>
+            <button type="button" class="preset-chip" data-ar="كمبوند الكرمة" data-en="Karma Compound">الكرمة</button>
+            <button type="button" class="preset-chip" data-ar="بيل في إعمار" data-en="Belle Vie Emaar">بيل في</button>
+            <button type="button" class="preset-chip" data-ar="رويال سيتي" data-en="Royal City">رويال سيتي</button>
+            <button type="button" class="preset-chip" data-ar="الحي 11" data-en="District 11">الحي 11</button>
+          </div>
+        </div>
+
         <!-- District / Compound & Address in Sheikh Zayed -->
         <div class="form-grid-2">
           <div class="admin-form-group">
@@ -491,26 +541,42 @@
           </div>
         </div>
 
-        <!-- ==============================================================
+                <!-- ==============================================================
              ✨ Local File Upload (Images & Videos) + URL Support
              ============================================================== -->
         <div class="admin-form-group" style="margin-bottom: 1.5rem;">
-          <label class="admin-form-label" data-i18n="admin_upload_heading">رفع الصور والفيديوهات من جهازك</label>
-          
+          <label class="admin-form-label" data-i18n="admin_upload_heading">رفع وتعديل وسائط العقار (صور وفيديوهات)</label>
+
+          <!-- Existing Attached Media Visual Manager -->
+          <div id="existingMediaContainer" style="display: none; margin-bottom: 1.25rem;">
+            <label class="admin-form-label" style="font-size: 0.85rem; color: var(--admin-gold-light);" data-i18n="admin_media_current_title">
+              الوسائط المرفوعة حالياً للعقار
+            </label>
+            <div id="existingMediaGrid" class="media-manage-grid">
+              <!-- Thumbnails injected via JS with Cover & Delete buttons -->
+            </div>
+          </div>
+
           <!-- Drag & Drop Zone -->
-          <div id="mediaDropzone" class="media-upload-dropzone" onclick="document.getElementById('mediaFileInput').click()">
-            <input type="file" id="mediaFileInput" multiple accept="image/*,video/*" style="display: none;" onchange="handleLocalFilesSelected(this.files)" />
+          <div id="mediaDropzone" class="media-upload-dropzone"
+            onclick="document.getElementById('mediaFileInput').click()">
+            <input type="file" id="mediaFileInput" multiple accept="image/*,video/*" style="display: none;"
+              onchange="handleLocalFilesSelected(this.files)" />
             <div class="dropzone-content">
               <div class="dropzone-icon">
                 <i class="fas fa-cloud-upload-alt"></i>
               </div>
-              <h4 style="font-size: 1.05rem; font-weight: 700; color: #fff; margin-bottom: 0.35rem;" data-i18n="admin_upload_heading">
+              <h4 style="font-size: 1.05rem; font-weight: 700; color: #fff; margin-bottom: 0.35rem;"
+                data-i18n="admin_upload_heading">
                 رفع الصور والفيديوهات من جهازك
               </h4>
-              <p style="font-size: 0.85rem; color: var(--text-dim); max-width: 480px; margin: 0 auto 0.85rem;" data-i18n="admin_upload_subheading">
+              <p style="font-size: 0.85rem; color: var(--text-dim); max-width: 480px; margin: 0 auto 0.85rem;"
+                data-i18n="admin_upload_subheading">
                 اسحب وأفلت الملفات هنا أو اضغط للاختيار من الكمبيوتر (يدعم الصور والفيديوهات)
               </p>
-              <button type="button" class="btn-luxury" style="padding: 0.5rem 1.25rem; font-size: 0.82rem; pointer-events: none;" data-i18n="admin_upload_btn_text">
+              <button type="button" class="btn-luxury"
+                style="padding: 0.5rem 1.25rem; font-size: 0.82rem; pointer-events: none;"
+                data-i18n="admin_upload_btn_text">
                 <i class="fas fa-folder-open"></i> اختيار ملفات من الجهاز
               </button>
             </div>
@@ -523,10 +589,28 @@
 
           <!-- Optional External URLs Input -->
           <div style="margin-top: 1rem;">
-            <label class="admin-form-label" style="font-size: 0.8rem; color: var(--text-dim);" data-i18n="admin_upload_url_label">
+            <label class="admin-form-label" style="font-size: 0.8rem; color: var(--text-dim);"
+              data-i18n="admin_upload_url_label">
               أو روابط صور وفيديوهات إضافية (رابط واحد في كل سطر)
             </label>
-            <textarea name="images" id="propImagesTextarea" class="admin-textarea" style="min-height: 70px; font-size: 0.85rem;" placeholder="https://images.unsplash.com/...&#10;https://example.com/tour.mp4"></textarea>
+            <textarea name="images" id="propImagesTextarea" class="admin-textarea"
+              style="min-height: 70px; font-size: 0.85rem;"
+              placeholder="https://images.unsplash.com/...&#10;https://example.com/tour.mp4"></textarea>
+          </div>
+        </div>
+
+        <!-- Quick Badge Presets -->
+        <div class="admin-form-group" style="margin-bottom: 0.75rem;">
+          <label class="admin-form-label">
+            <i class="fas fa-certificate" style="color: var(--admin-gold);"></i>
+            <span data-i18n="admin_quick_badge">شارات التميز السريعة</span>
+          </label>
+          <div class="admin-preset-chips" id="badgePresetChips">
+            <button type="button" class="preset-chip" data-ar="حصري" data-en="Exclusive">حصري (Exclusive)</button>
+            <button type="button" class="preset-chip" data-ar="عرض مميز" data-en="Special Offer">عرض مميز</button>
+            <button type="button" class="preset-chip" data-ar="مفروش سوبر لوكس" data-en="Super Lux Furnished">مفروش فاخر</button>
+            <button type="button" class="preset-chip" data-ar="إطلالة جولف" data-en="Golf View">إطلالة جولف</button>
+            <button type="button" class="preset-chip" data-ar="قصر ملكي" data-en="Royal Palace">قصر ملكي</button>
           </div>
         </div>
 
@@ -534,7 +618,8 @@
         <div class="form-grid-3" style="align-items: center;">
           <div class="admin-form-group">
             <label class="amenity-check-label" style="font-weight: 700; color: var(--admin-gold-light);">
-              <input type="checkbox" name="featured" /> <span data-i18n="admin_lbl_featured">عقار مميز بالشيخ زايد (Featured)</span>
+              <input type="checkbox" name="featured" /> <span data-i18n="admin_lbl_featured">عقار مميز بالشيخ زايد
+                (Featured)</span>
             </label>
           </div>
           <div class="admin-form-group">
@@ -549,7 +634,8 @@
 
         <!-- Submit Button -->
         <div style="margin-top: 2rem; display: flex; justify-content: flex-end; gap: 1rem;">
-          <button type="button" class="btn-outline-gold" onclick="closeAdminModals()" data-i18n="btn_cancel">إلغاء</button>
+          <button type="button" class="btn-outline-gold" onclick="closeAdminModals()"
+            data-i18n="btn_cancel">إلغاء</button>
           <button type="submit" class="btn-luxury" style="padding: 0.85rem 2rem;">
             <i class="fas fa-save"></i> <span data-i18n="btn_save_property">حفظ العقار</span>
           </button>
@@ -558,8 +644,31 @@
     </div>
   </div>
 
+  <!-- ====================================================================
+       Quick Property Inspection & Review Modal
+       ==================================================================== -->
+  <div id="quickReviewModal" class="admin-modal-backdrop">
+    <div class="admin-modal-box" style="max-width: 760px;">
+      <div class="modal-header-row">
+        <div>
+          <h3 id="reviewModalTitle" style="font-size: 1.25rem; font-weight: 700; color: var(--admin-gold-light);" data-i18n="admin_quick_view">
+            معاينة سريعة للعقار
+          </h3>
+          <span id="reviewModalId" style="font-size: 0.8rem; color: var(--text-dim);"></span>
+        </div>
+        <button class="modal-close-btn" style="position: static;" onclick="closeAdminModals()">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+
+      <div class="admin-modal-body" id="reviewModalBody" style="padding: 1.25rem;">
+        <!-- Injected via JS -->
+      </div>
+    </div>
+  </div>
+
   <!-- Scripts -->
-  <script src="js/i18n.js"></script>
-  <script src="js/admin.js"></script>
+  <script src="js/i18n.js?v=3.2"></script>
+  <script src="js/admin.js?v=3.2"></script>
 </body>
 </html>

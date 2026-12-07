@@ -1,17 +1,22 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-
 <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>الهدى للعقارات</title>
-    <base target="_blank">
+  <meta charset="UTF-8" />
+  <meta http-equiv="refresh" content="0; url=public/index.html" />
+  <script>
+    if (window.location.pathname.endsWith('index.html')) {
+      window.location.replace(window.location.pathname.replace(/index\.html$/, 'public/index.html'));
+    } else {
+      window.location.replace('public/index.html');
+    }
+  </script>
+  <title>عقارات الهدى | Sheikh Zayed Luxury Real Estate</title>
 </head>
-
-<body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+<body style="background:#080a0f; color:#d4af37; font-family:'Cairo', sans-serif; display:flex; align-items:center; justify-content:center; height:100vh; margin:0;">
+  <div style="text-align:center;">
+    <h2 style="color:#d4af37; margin-bottom:0.5rem;">عقارات الهدى - الشيخ زايد</h2>
+    <p style="color:#94a3b8;">جاري فتح البوابة العقارية الفاخرة...</p>
+    <a href="public/index.html" style="color:#f3ba2f; text-decoration:none; font-weight:bold;">اضغط هنا إذا لم يتم التحويل تلقائياً</a>
+  </div>
 </body>
-
 </html>

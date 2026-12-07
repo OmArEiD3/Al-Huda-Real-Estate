@@ -183,6 +183,14 @@ function createPropertyCardHTML(prop) {
 
   const mainMedia = getPropertyThumbnail(prop);
   const mainIsVideo = isVideoUrl(mainMedia);
+  const mediaCount = (prop.images?.length || 0) + (prop.videos?.length || 0);
+
+  const cleanPhone = '201000009999';
+  const whatsappMsg = encodeURIComponent(
+    currentLang === 'ar'
+      ? `مرحباً شركة عقارات الهدى بالشيخ زايد، أود الاستفسار عن تفاصيل العقار: ${title} (كود: ${prop.id}) المعروض بسعر ${formatPrice(prop.price)}.`
+      : `Hello Al Huda Real Estate Zayed, I would like to inquire about: ${title} (Ref: ${prop.id}) listed at ${formatPrice(prop.price)}.`
+  );
 
   return `
     <div class="property-card" data-id="${prop.id}" onclick="openPropertyModal('${prop.id}')" style="cursor: pointer;">
@@ -190,38 +198,48 @@ function createPropertyCardHTML(prop) {
         ${mainIsVideo
           ? `<video src="${mainMedia}" class="card-image" muted loop playsinline preload="metadata"></video>
              <div class="card-video-badge"><i class="fas fa-play-circle"></i></div>`
-          : `<img src="${mainMedia}" alt="${title}" class="card-image" loading="lazy" />`}
+          : `<img src="${mainMedia}" alt="${title}" class="card-image" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1600585154340-be6161a56a0c'" />`}
         <div class="card-media-overlay"></div>
         
-        <div class="card-top-badges">
-          <span class="badge-tag ${statusClass}">${statusLabel}</span>
-          ${badgeText ? `<span class="badge-tag badge-gold">${badgeText}</span>` : ''}
+        <!-- Media Count Badge -->
+        <div class="card-media-counter">
+          <i class="${mainIsVideo ? 'fas fa-video' : 'fas fa-camera'}"></i>
+          <span>${mainIsVideo ? t('card_video_tour') : t('card_photos_count', { count: mediaCount || 1 })}</span>
         </div>
 
-        <button class="card-wishlist-toggle ${isWishlisted ? 'active' : ''}" 
-                onclick="toggleWishlist('${prop.id}', event)" 
-                title="${isWishlisted ? t('btn_remove_from_wishlist') : t('btn_add_to_wishlist')}">
-          <i class="${isWishlisted ? 'fas' : 'far'} fa-heart"></i>
-        </button>
-
-        <!-- Glassmorphism Professional Price Badge -->
-        <div class="card-price-tag">
-          <div class="card-price-amount">${formatPrice(prop.price)}</div>
+        <!-- Top Overlay Bar: Badges on one side, Wishlist on opposite side (Never Collides) -->
+        <div class="card-top-bar">
+          <div class="card-top-badges">
+            <span class="badge-tag ${statusClass}">${statusLabel}</span>
+            ${badgeText ? `<span class="badge-tag badge-gold">${badgeText}</span>` : ''}
+          </div>
+          <button class="card-wishlist-toggle ${isWishlisted ? 'active' : ''}" 
+                  onclick="toggleWishlist('${prop.id}', event)" 
+                  title="${isWishlisted ? t('btn_remove_from_wishlist') : t('btn_add_to_wishlist')}"
+                  aria-label="${isWishlisted ? t('btn_remove_from_wishlist') : t('btn_add_to_wishlist')}">
+            <i class="${isWishlisted ? 'fas' : 'far'} fa-heart"></i>
+          </button>
         </div>
 
-        <!-- Distinct Compare Toggle Button in Opposite Bottom Corner -->
-        <button class="card-compare-toggle ${isCompared ? 'active' : ''}" 
-                onclick="toggleCompare('${prop.id}', event)" 
-                title="${isCompared ? t('btn_remove_from_compare') : t('btn_add_to_compare')}">
-          <i class="fas fa-balance-scale"></i>
-          <span>${t('nav_compare') || 'مقارنة'}</span>
-        </button>
+        <!-- Bottom Overlay Bar: Price on one side, Compare on opposite side (Never Collides) -->
+        <div class="card-bottom-bar">
+          <div class="card-price-tag">
+            <div class="card-price-amount">${formatPrice(prop.price)}</div>
+          </div>
+          <button class="card-compare-toggle ${isCompared ? 'active' : ''}" 
+                  onclick="toggleCompare('${prop.id}', event)" 
+                  title="${isCompared ? t('btn_remove_from_compare') : t('btn_add_to_compare')}"
+                  aria-label="${isCompared ? t('btn_remove_from_compare') : t('btn_add_to_compare')}">
+            <i class="fas fa-balance-scale"></i>
+            <span>${t('card_compare_short') || 'مقارنة'}</span>
+          </button>
+        </div>
       </div>
 
       <div class="card-body">
         <div class="card-location">
           <i class="fas fa-map-marker-alt"></i>
-          <span>${district} • ${t('brand_tagline')}</span>
+          <span>${district} • ${t('brand_name')}</span>
         </div>
 
         <h3 class="card-title" title="${title}">${title}</h3>
@@ -242,13 +260,32 @@ function createPropertyCardHTML(prop) {
           </div>
         </div>
 
+        <!-- Ultra-Luxury Action Row with Mobile Quick Actions -->
         <div class="card-actions-row">
-          <button class="btn-luxury" onclick="event.stopPropagation(); openPropertyModal('${prop.id}')">
-            <i class="fas fa-eye"></i> ${t('btn_view_details')}
+          <button class="btn-luxury card-btn-main" onclick="event.stopPropagation(); openPropertyModal('${prop.id}')">
+            <i class="fas fa-eye"></i> <span>${t('btn_view_details')}</span>
           </button>
-          <button class="btn-outline-gold" onclick="event.stopPropagation(); openViewingModal('${prop.id}')">
-            <i class="fas fa-calendar-check"></i> ${t('btn_request_viewing')}
+          
+          <button class="btn-outline-gold card-btn-viewing" onclick="event.stopPropagation(); openViewingModal('${prop.id}')" title="${t('btn_request_viewing')}" aria-label="${t('btn_request_viewing')}">
+            <i class="fas fa-calendar-check"></i>
           </button>
+
+          <a href="https://wa.me/${cleanPhone}?text=${whatsappMsg}" 
+             target="_blank" 
+             class="card-quick-btn whatsapp" 
+             onclick="event.stopPropagation();" 
+             title="${t('btn_whatsapp')}" 
+             aria-label="WhatsApp">
+            <i class="fab fa-whatsapp"></i>
+          </a>
+
+          <a href="tel:+${cleanPhone}" 
+             class="card-quick-btn phone" 
+             onclick="event.stopPropagation();" 
+             title="${t('btn_call_agent')}" 
+             aria-label="Call Agent">
+            <i class="fas fa-phone-alt"></i>
+          </a>
         </div>
       </div>
     </div>
@@ -287,9 +324,24 @@ function initEventListeners() {
   if (citySelect) {
     citySelect.addEventListener('change', (e) => {
       state.filters.district = e.target.value;
+      document.querySelectorAll('.compound-pill').forEach(p => {
+        p.classList.toggle('active', p.dataset.district === e.target.value);
+      });
       fetchProperties();
     });
   }
+
+  // Mobile Sheikh Zayed Quick Compound Filter Pills
+  document.querySelectorAll('.compound-pill').forEach(pill => {
+    pill.addEventListener('click', () => {
+      document.querySelectorAll('.compound-pill').forEach(p => p.classList.remove('active'));
+      pill.classList.add('active');
+      const dist = pill.dataset.district;
+      state.filters.district = dist;
+      if (citySelect) citySelect.value = dist;
+      fetchProperties();
+    });
+  });
 
   const typeSelect = document.getElementById('filterType');
   if (typeSelect) {
@@ -387,6 +439,10 @@ function resetFilters() {
 
   document.querySelectorAll('.filter-tab-btn').forEach(btn => {
     btn.classList.toggle('active', btn.dataset.status === 'all');
+  });
+
+  document.querySelectorAll('.compound-pill').forEach(pill => {
+    pill.classList.toggle('active', pill.dataset.district === 'all');
   });
 
   fetchProperties();
@@ -868,6 +924,9 @@ function updateCompareUI() {
   const bar = document.getElementById('floatingCompareBar');
   const barCount = document.getElementById('compareBarCount');
   const barText = document.getElementById('compareBarText');
+
+  // Dynamically avoid any overlap between floating compare bar and WhatsApp button
+  document.body.classList.toggle('has-compare-bar', count > 0);
 
   if (badge) {
     badge.textContent = count;

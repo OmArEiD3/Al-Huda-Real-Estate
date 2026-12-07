@@ -140,6 +140,9 @@ button, input, select, textarea {
 button {
   cursor: pointer;
   touch-action: manipulation;
+  background: transparent;
+  color: inherit;
+  border: none;
 }
 
 img {
@@ -765,13 +768,12 @@ html[lang="ar"] .filter-input-wrapper i {
   right: 1rem;
 }
 
-.filter-input,
-.filter-select {
+.filter-input {
   width: 100%;
   background: rgba(8, 10, 15, 0.85);
   border: 1px solid rgba(212, 175, 55, 0.24);
   color: var(--text-primary);
-  padding: 0.85rem 1rem 0.85rem 2.6rem;
+  padding: 0.85rem 1rem 0.85rem 2.75rem;
   border-radius: var(--radius-md);
   font-size: 0.92rem;
   font-weight: 500;
@@ -779,15 +781,41 @@ html[lang="ar"] .filter-input-wrapper i {
   min-height: 48px;
 }
 
-html[lang="ar"] .filter-input,
+html[lang="ar"] .filter-input {
+  padding: 0.85rem 2.75rem 0.85rem 1rem;
+}
+
+.filter-select {
+  width: 100%;
+  background-color: rgba(8, 10, 15, 0.85);
+  border: 1px solid rgba(212, 175, 55, 0.24);
+  color: var(--text-primary);
+  border-radius: var(--radius-md);
+  font-size: 0.92rem;
+  font-weight: 500;
+  transition: var(--transition-fast);
+  min-height: 48px;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%23d4af37'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2.5' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  background-size: 1rem;
+  padding: 0.85rem 2.6rem 0.85rem 2.75rem;
+  cursor: pointer;
+}
+
 html[lang="ar"] .filter-select {
-  padding: 0.85rem 2.6rem 0.85rem 1rem;
+  background-position: left 1rem center;
+  padding: 0.85rem 2.75rem 0.85rem 2.6rem;
 }
 
 .filter-input:focus,
 .filter-select:focus {
   border-color: var(--gold-primary);
   box-shadow: 0 0 16px rgba(212, 175, 55, 0.25);
+  outline: none;
 }
 
 .filter-select option {
@@ -856,23 +884,52 @@ html[lang="ar"] .filter-select {
 
 .properties-controls-bar {
   display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  margin-bottom: 2rem;
+  padding: 1.15rem 1.5rem;
+  background: rgba(13, 17, 26, 0.75);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(212, 175, 55, 0.22);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+.controls-header-row {
+  display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 2rem;
-  padding: 0.9rem 1.5rem;
-  background: rgba(15, 19, 28, 0.6);
-  border: 1px solid rgba(212, 175, 55, 0.18);
-  border-radius: var(--radius-md);
+  flex-wrap: wrap;
+  gap: 0.75rem;
 }
 
 .properties-count {
-  font-size: 0.95rem;
+  font-size: 0.98rem;
   color: var(--text-secondary);
   font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
 }
 
 .properties-count strong {
   color: var(--gold-light);
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+
+.controls-filter-hint {
+  font-size: 0.82rem;
+  color: var(--text-dim);
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.controls-filter-hint i {
+  color: var(--gold-primary);
+  font-size: 0.85rem;
 }
 
 .properties-grid {
@@ -941,30 +998,70 @@ html[lang="ar"] .filter-select {
   pointer-events: none;
 }
 
-/* Badges on card */
-.card-top-badges {
-  position: absolute;
-  top: 1rem;
-  left: 1rem;
-  display: flex;
-  gap: 0.5rem;
-  z-index: 5;
+/* ==========================================================================
+   Card Media & Structured Non-Colliding Overlays
+   ========================================================================== */
+.card-media-wrapper {
+  position: relative;
+  height: 260px;
+  overflow: hidden;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  background: #0d111a;
 }
 
-html[lang="ar"] .card-top-badges {
-  left: auto;
-  right: 1rem;
+.card-top-bar {
+  position: absolute;
+  top: 0.85rem;
+  left: 0.85rem;
+  right: 0.85rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.5rem;
+  z-index: 6;
+  pointer-events: none;
+}
+
+.card-top-bar > * {
+  pointer-events: auto;
+  position: static !important;
+}
+
+.card-bottom-bar {
+  position: absolute;
+  bottom: 0.85rem;
+  left: 0.85rem;
+  right: 0.85rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 0.5rem;
+  z-index: 6;
+  pointer-events: none;
+}
+
+.card-bottom-bar > * {
+  pointer-events: auto;
+  position: static !important;
+}
+
+/* Badges on card */
+.card-top-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  z-index: 5;
+  max-width: calc(100% - 48px);
 }
 
 .card-wishlist-toggle {
-  position: absolute;
-  top: 1rem;
-  right: 1rem;
   width: 40px;
   height: 40px;
+  min-width: 40px;
   border-radius: 50%;
-  background: rgba(8, 10, 15, 0.68);
+  background: rgba(8, 10, 15, 0.72);
   backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   border: 1px solid rgba(255, 255, 255, 0.25);
   color: #fff;
   display: flex;
@@ -973,11 +1070,7 @@ html[lang="ar"] .card-top-badges {
   font-size: 1.05rem;
   z-index: 5;
   transition: var(--transition-fast);
-}
-
-html[lang="ar"] .card-wishlist-toggle {
-  right: auto;
-  left: 1rem;
+  cursor: pointer;
 }
 
 .card-wishlist-toggle:hover,
@@ -985,8 +1078,8 @@ html[lang="ar"] .card-wishlist-toggle {
   background: #ef4444;
   color: #fff;
   border-color: #ef4444;
-  transform: scale(1.1);
-  box-shadow: 0 0 15px rgba(239, 68, 68, 0.5);
+  transform: scale(1.08);
+  box-shadow: 0 0 15px rgba(239, 68, 68, 0.55);
 }
 
 /* ==========================================================================
@@ -994,16 +1087,13 @@ html[lang="ar"] .card-wishlist-toggle {
    ========================================================================== */
 
 .card-price-tag {
-  position: absolute;
-  bottom: 1rem;
-  left: 1rem;
   z-index: 5;
-  background: rgba(8, 11, 18, 0.82);
+  background: rgba(8, 11, 18, 0.88);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border: 1px solid rgba(212, 175, 55, 0.45);
   border-radius: var(--radius-pill);
-  padding: 0.45rem 1.1rem;
+  padding: 0.45rem 1.05rem;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6), inset 0 1px 1px rgba(255, 255, 255, 0.15);
   display: inline-flex;
   align-items: center;
@@ -1011,19 +1101,14 @@ html[lang="ar"] .card-wishlist-toggle {
   transition: var(--transition-fast);
 }
 
-html[lang="ar"] .card-price-tag {
-  left: auto;
-  right: 1rem;
-}
-
 .property-card:hover .card-price-tag {
   border-color: var(--gold-light);
   box-shadow: 0 8px 28px rgba(0, 0, 0, 0.7), var(--gold-glow);
-  background: rgba(12, 16, 26, 0.9);
+  background: rgba(12, 16, 26, 0.95);
 }
 
 .card-price-amount {
-  font-size: 1.25rem;
+  font-size: 1.15rem;
   font-weight: 800;
   letter-spacing: -0.01em;
   background: var(--gold-gradient);
@@ -1034,6 +1119,7 @@ html[lang="ar"] .card-price-tag {
   gap: 0.35rem;
   font-feature-settings: "tnum";
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
 /* Card Body */
@@ -1105,21 +1191,180 @@ html[lang="ar"] .card-price-tag {
   font-size: 0.88rem;
 }
 
+.card-media-counter {
+  position: absolute;
+  top: 3.5rem;
+  left: 0.85rem;
+  z-index: 5;
+  background: rgba(8, 10, 15, 0.75);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: var(--radius-pill);
+  padding: 0.25rem 0.65rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  pointer-events: none;
+}
+
+html[lang="ar"] .card-media-counter {
+  left: auto;
+  right: 0.85rem;
+}
+
+.card-media-counter i {
+  color: var(--gold-light);
+  font-size: 0.75rem;
+}
+
 /* Card Actions */
 .card-actions-row {
   display: flex;
-  gap: 0.6rem;
+  align-items: center;
+  gap: 0.45rem;
   margin-top: auto;
   padding-top: 1rem;
   border-top: 1px solid rgba(255, 255, 255, 0.06);
 }
 
-.card-actions-row .btn-luxury,
-.card-actions-row .btn-outline-gold {
+.card-btn-main {
   flex: 1;
-  padding: 0.65rem 0.5rem;
+  padding: 0.65rem 0.75rem;
   font-size: 0.84rem;
-  min-height: 40px;
+  min-height: 42px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+}
+
+.card-btn-viewing {
+  width: 42px;
+  height: 42px;
+  min-width: 42px;
+  padding: 0 !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+  font-size: 0.95rem;
+}
+
+.card-quick-btn {
+  width: 42px;
+  height: 42px;
+  min-width: 42px;
+  border-radius: var(--radius-sm);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.05rem;
+  text-decoration: none;
+  transition: var(--transition-fast);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.card-quick-btn.whatsapp {
+  background: rgba(37, 211, 102, 0.15);
+  color: #25d366;
+  border-color: rgba(37, 211, 102, 0.35);
+}
+
+.card-quick-btn.whatsapp:hover {
+  background: #25d366;
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+}
+
+.card-quick-btn.phone {
+  background: rgba(212, 175, 55, 0.12);
+  color: var(--gold-light);
+  border-color: rgba(212, 175, 55, 0.3);
+}
+
+.card-quick-btn.phone:hover {
+  background: var(--gold-primary);
+  color: #080a0f;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4);
+}
+
+/* Sheikh Zayed Compound Quick Filter Pills (Luxury Mobile & Desktop) */
+.mobile-compound-pills-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  padding: 0.35rem 0 0.5rem 0;
+}
+
+.mobile-compound-pills-wrapper::-webkit-scrollbar {
+  display: none;
+}
+
+.mobile-compound-pills {
+  display: flex;
+  gap: 0.6rem;
+  width: max-content;
+  padding: 0.2rem 0;
+}
+
+.compound-pill {
+  background: rgba(18, 24, 38, 0.88) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+  border: 1px solid rgba(212, 175, 55, 0.28) !important;
+  color: #cbd5e1 !important;
+  border-radius: 50px !important;
+  padding: 0.5rem 1.15rem !important;
+  font-size: 0.83rem !important;
+  font-weight: 600 !important;
+  font-family: inherit !important;
+  cursor: pointer !important;
+  white-space: nowrap !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 0.45rem !important;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35) !important;
+  user-select: none !important;
+}
+
+.compound-pill i {
+  font-size: 0.84rem !important;
+  color: var(--gold-light) !important;
+  transition: all 0.25s ease !important;
+}
+
+.compound-pill:hover {
+  background: rgba(212, 175, 55, 0.2) !important;
+  color: #ffffff !important;
+  border-color: var(--gold-primary) !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45), 0 0 12px rgba(212, 175, 55, 0.25) !important;
+}
+
+.compound-pill:hover i {
+  color: #ffd700 !important;
+  transform: scale(1.1) !important;
+}
+
+.compound-pill.active {
+  background: linear-gradient(135deg, #d4af37 0%, #b8860b 100%) !important;
+  color: #080a0f !important;
+  border-color: #ffd700 !important;
+  font-weight: 700 !important;
+  box-shadow: 0 4px 18px rgba(212, 175, 55, 0.45) !important;
+  transform: translateY(-1px) !important;
+}
+
+.compound-pill.active i {
+  color: #080a0f !important;
 }
 
 /* ==========================================================================
@@ -1987,11 +2232,11 @@ html[lang="ar"] .floating-whatsapp-btn {
 
   /* Modal on mobile */
   .modal-backdrop {
-    padding: 0.75rem;
+    padding: 0.5rem;
   }
   .modal-container {
-    max-height: 94vh;
-    border-radius: var(--radius-lg);
+    max-height: 96vh;
+    border-radius: var(--radius-md);
   }
   .details-modal-grid {
     padding: 1.25rem;
@@ -2015,70 +2260,229 @@ html[lang="ar"] .floating-whatsapp-btn {
     right: auto;
     left: 1.25rem;
   }
+
+  .floating-compare-bar {
+    width: calc(100% - 1.5rem);
+    bottom: 1rem;
+    padding: 0.65rem 1rem;
+    border-radius: var(--radius-lg);
+  }
+  .compare-bar-container {
+    gap: 0.6rem;
+  }
+  .compare-bar-container .btn-luxury {
+    padding: 0.45rem 0.9rem;
+    font-size: 0.8rem;
+    white-space: nowrap;
+  }
+}
+
+/* Small Smart Phones (<= 480px) */
+@media (max-width: 480px) {
+  .site-header {
+    padding: 0.55rem 0;
+  }
+  .header-actions {
+    gap: 0.35rem;
+  }
+  .switcher-btn {
+    padding: 0.28rem 0.55rem;
+    font-size: 0.74rem;
+  }
+  .header-wishlist-btn {
+    width: 36px;
+    height: 36px;
+    font-size: 0.9rem;
+  }
+  .wishlist-badge-count {
+    width: 17px;
+    height: 17px;
+    font-size: 0.65rem;
+    top: -4px;
+    right: -4px;
+  }
+  .mobile-nav-toggle {
+    width: 36px;
+    height: 36px;
+    font-size: 0.95rem;
+  }
+  .logo-crest {
+    width: 34px;
+    height: 34px;
+    font-size: 1.1rem;
+  }
+  .brand-title {
+    font-size: 1.05rem;
+  }
+  .brand-sub {
+    display: none;
+  }
+
+  .hero-main-title {
+    font-size: clamp(1.65rem, 6.5vw, 2.3rem);
+    line-height: 1.3;
+  }
+  .hero-stats-ribbon {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+    padding: 1rem 0.75rem;
+  }
+  .stat-number {
+    font-size: 1.35rem;
+  }
+  .stat-label {
+    font-size: 0.72rem;
+  }
+
+  .filter-tabs {
+    display: flex;
+    overflow-x: auto;
+    white-space: nowrap;
+    padding-bottom: 0.5rem;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .filter-tabs::-webkit-scrollbar {
+    display: none;
+  }
+  .filter-tab-btn {
+    flex-shrink: 0;
+    padding: 0.5rem 0.85rem;
+    font-size: 0.8rem;
+  }
+
+  .card-media-wrapper {
+    height: 210px;
+  }
+  .card-actions-row {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  .card-btn-main {
+    flex: 1;
+    min-height: 40px;
+    font-size: 0.82rem;
+    padding: 0.5rem 0.65rem;
+  }
+  .card-btn-viewing,
+  .card-quick-btn {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+  }
+
+  .modal-close-btn {
+    top: 0.75rem;
+    right: 0.75rem;
+    width: 36px;
+    height: 36px;
+    font-size: 0.9rem;
+  }
+  html[lang="ar"] .modal-close-btn {
+    right: auto;
+    left: 0.75rem;
+  }
+  .details-modal-grid {
+    padding: 1rem;
+  }
+}
+
+/* Extra-Narrow Screens (iPhone SE, Galaxy Fold <= 360px) */
+@media (max-width: 360px) {
+  .card-bottom-bar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.35rem;
+  }
+  .card-price-tag {
+    padding: 0.3rem 0.75rem;
+  }
+  .card-price-amount {
+    font-size: 1rem;
+  }
+  .card-compare-toggle {
+    padding: 0.28rem 0.65rem;
+    font-size: 0.74rem;
+  }
+  .hero-stats-ribbon {
+    grid-template-columns: 1fr;
+  }
+  .card-actions-row {
+    flex-wrap: wrap;
+  }
+  .card-btn-main {
+    width: 100%;
+    flex: none;
+  }
+  .card-btn-viewing,
+  .card-quick-btn {
+    flex: 1;
+  }
 }
 
 /* ==========================================================================
-   Property Compare & PDF Brochure Enhancements
+   Property Compare & PDF Brochure Enhancements (No-Collision Architecture)
    ========================================================================== */
 .card-compare-toggle {
-  position: absolute;
-  bottom: 1rem;
-  right: 1rem;
-  z-index: 5;
-  background: rgba(8, 11, 18, 0.82);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  border-radius: var(--radius-pill);
-  padding: 0.42rem 0.95rem;
-  color: #e2e8f0;
-  font-size: 0.82rem;
-  font-weight: 500;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  cursor: pointer;
-  transition: var(--transition-fast);
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+  background: rgba(10, 14, 24, 0.82) !important;
+  backdrop-filter: blur(14px) !important;
+  -webkit-backdrop-filter: blur(14px) !important;
+  border: 1px solid rgba(212, 175, 55, 0.35) !important;
+  border-radius: 50px !important;
+  padding: 0.38rem 0.85rem !important;
+  color: #e2e8f0 !important;
+  font-size: 0.78rem !important;
+  font-weight: 600 !important;
+  font-family: inherit !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 0.42rem !important;
+  cursor: pointer !important;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.55) !important;
+  white-space: nowrap !important;
+  user-select: none !important;
 }
 
-html[lang="ar"] .card-compare-toggle {
-  right: auto;
-  left: 1rem;
+.card-bottom-bar .card-compare-toggle {
+  position: static !important;
 }
 
 .card-compare-toggle i {
-  font-size: 0.88rem;
-  color: var(--gold-light);
-  transition: var(--transition-fast);
+  font-size: 0.86rem !important;
+  color: var(--gold-light) !important;
+  transition: all 0.25s ease !important;
 }
 
 .card-compare-toggle:hover {
-  background: rgba(18, 24, 38, 0.95);
-  color: #fff;
-  border-color: var(--gold-primary);
-  transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.55), 0 0 12px rgba(212, 175, 55, 0.35);
+  background: rgba(212, 175, 55, 0.22) !important;
+  color: #ffffff !important;
+  border-color: var(--gold-primary) !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.65), 0 0 14px rgba(212, 175, 55, 0.35) !important;
 }
 
 .card-compare-toggle:hover i {
-  color: var(--gold-primary);
+  color: #ffd700 !important;
+  transform: scale(1.15) !important;
 }
 
 .card-compare-toggle.active {
-  background: linear-gradient(135deg, var(--gold-primary) 0%, var(--gold-dark) 100%);
-  color: #0b0f19;
-  border-color: var(--gold-light);
-  font-weight: 600;
-  box-shadow: 0 6px 22px rgba(212, 175, 55, 0.6);
-  transform: translateY(-2px);
+  background: linear-gradient(135deg, #d4af37 0%, #b8860b 100%) !important;
+  color: #080a0f !important;
+  border-color: #ffd700 !important;
+  font-weight: 700 !important;
+  box-shadow: 0 4px 20px rgba(212, 175, 55, 0.6) !important;
+  transform: translateY(-2px) !important;
 }
 
 .card-compare-toggle.active i {
-  color: #0b0f19;
+  color: #080a0f !important;
 }
 
-/* Floating Compare Bar */
+/* Floating Compare Bar - Optimized for Mobile & Desktop */
 .floating-compare-bar {
   position: fixed;
   bottom: 1.5rem;
@@ -2087,13 +2491,20 @@ html[lang="ar"] .card-compare-toggle {
   z-index: 999;
   width: 90%;
   max-width: 680px;
-  background: rgba(12, 16, 26, 0.92);
+  background: rgba(12, 16, 26, 0.94);
   backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
   border: 1px solid var(--gold-border);
-  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.65), var(--gold-glow);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.7), var(--gold-glow);
   border-radius: var(--radius-pill);
   padding: 0.75rem 1.5rem;
   animation: slideUpFade 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Dynamic clearance between compare bar and WhatsApp floating button */
+body.has-compare-bar .floating-whatsapp-btn {
+  bottom: 5.8rem !important;
+  transition: bottom 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .compare-bar-container {

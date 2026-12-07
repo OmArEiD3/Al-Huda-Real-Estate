@@ -8,7 +8,12 @@ const adminState = {
   viewings: [],
   inquiries: [],
   stats: {},
-  editingPropertyId: null
+  editingPropertyId: null,
+  filters: {
+    search: '',
+    compound: 'all',
+    status: 'all'
+  }
 };
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -151,21 +156,64 @@ function renderStatsView() {
 }
 
 // ==========================================================================
+// Filter Helper for Properties
+// ==========================================================================
+function getFilteredProperties() {
+  return adminState.properties.filter(prop => {
+    // 1. Status Filter
+    if (adminState.filters.status !== 'all' && prop.status !== adminState.filters.status) {
+      return false;
+    }
+    // 2. Compound Filter
+    if (adminState.filters.compound !== 'all') {
+      const target = adminState.filters.compound.toLowerCase();
+      const distAr = (prop.location?.district?.ar || '').toLowerCase();
+      const distEn = (prop.location?.district?.en || '').toLowerCase();
+      if (!distAr.includes(target) && !distEn.includes(target)) {
+        return false;
+      }
+    }
+    // 3. Search Query
+    if (adminState.filters.search.trim()) {
+      const q = adminState.filters.search.trim().toLowerCase();
+      const titleAr = (prop.title?.ar || '').toLowerCase();
+      const titleEn = (prop.title?.en || '').toLowerCase();
+      const distAr = (prop.location?.district?.ar || '').toLowerCase();
+      const distEn = (prop.location?.district?.en || '').toLowerCase();
+      const id = (prop.id || '').toLowerCase();
+      const priceStr = String(prop.price || '');
+      if (!titleAr.includes(q) && !titleEn.includes(q) && !distAr.includes(q) && !distEn.includes(q) && !id.includes(q) && !priceStr.includes(q)) {
+        return false;
+      }
+    }
+    return true;
+  });
+}
+
+// ==========================================================================
 // Render Properties Table & CRUD
 // ==========================================================================
 function renderPropertiesTable() {
   const tbody = document.getElementById('propertiesTableBody');
   if (!tbody) return;
 
-  if (adminState.properties.length === 0) {
-    tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; padding: 2rem;">No properties found in Sheikh Zayed.</td></tr>`;
+  const filtered = getFilteredProperties();
+
+  if (filtered.length === 0) {
+    tbody.innerHTML = `
+      <tr>
+        <td colspan="7" style="text-align:center; padding: 3rem 1rem; color: var(--text-dim);">
+          <div style="font-size: 2rem; color: var(--admin-gold); margin-bottom: 0.6rem;"><i class="fas fa-search"></i></div>
+          <p style="font-size: 0.95rem; font-weight: 600;">${adminState.properties.length === 0 ? 'لا توجد عقارات في قاعدة البيانات.' : 'لا توجد نتائج مطابقة لبحثك في الشيخ زايد.'}</p>
+        </td>
+      </tr>
+    `;
     return;
   }
 
-  tbody.innerHTML = adminState.properties.map(prop => {
+  tbody.innerHTML = filtered.map(prop => {
     const title = getPropText(prop.title);
     const district = getPropText(prop.location?.district);
-    // Prefer an actual image for the thumbnail; fall back to the first image regardless
     const mainImg = (prop.images || []).find(url => !/\.(mp4|mov|webm|avi|mkv)(\?.*)?$/i.test(url))
       || prop.images?.[0]
       || 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c';
@@ -182,9 +230,9 @@ function renderPropertiesTable() {
       <tr>
         <td>
           <div class="table-prop-cell">
-            <img src="${mainImg}" alt="${title}" class="table-prop-img" />
+            <img src="${mainImg}" alt="${title}" class="table-prop-img" loading="lazy" />
             <div>
-              <div class="table-prop-title">${title}</div>
+              <div class="table-prop-title" title="${title}">${title}</div>
               <div class="table-prop-sub">${prop.id} • ${prop.specs?.area_sqm || 0} ${t('spec_sqm')}</div>
             </div>
           </div>
@@ -193,9 +241,19 @@ function renderPropertiesTable() {
         <td><span style="text-transform: capitalize;">${t('filter_type_' + prop.type) || prop.type}</span></td>
         <td>${district}</td>
         <td>${statusPill}</td>
-        <td>${prop.featured ? '<i class="fas fa-star" style="color: var(--admin-gold);"></i>' : '<span style="color: var(--text-dim);">-</span>'}</td>
+        <td>
+          <button type="button" class="btn-icon-sm" onclick="togglePropertyFeatured('${prop.id}')" title="${prop.featured ? 'إلغاء التمييز' : 'تمييز العقار في الصفحة الأولى'}" style="background: ${prop.featured ? 'rgba(212, 175, 55, 0.2)' : 'transparent'};">
+            <i class="fas fa-star" style="color: ${prop.featured ? 'var(--admin-gold)' : 'var(--text-dim)'};"></i>
+          </button>
+        </td>
         <td>
           <div class="table-actions">
+            <button class="btn-icon-sm" onclick="openQuickReviewModal('${prop.id}')" title="${t('admin_quick_view')}">
+              <i class="fas fa-eye"></i>
+            </button>
+            <a href="/index.html#property-${prop.id}" target="_blank" class="btn-icon-sm" title="${t('admin_view_live')}">
+              <i class="fas fa-external-link-alt"></i>
+            </a>
             <button class="btn-icon-sm" onclick="openEditPropertyModal('${prop.id}')" title="Edit">
               <i class="fas fa-edit"></i>
             </button>
@@ -207,6 +265,115 @@ function renderPropertiesTable() {
       </tr>
     `;
   }).join('');
+}
+
+// Toggle Featured property directly from table
+async function togglePropertyFeatured(propId) {
+  const prop = adminState.properties.find(p => p.id === propId);
+  if (!prop) return;
+
+  const newFeatured = !prop.featured;
+  try {
+    const res = await fetch(`/api/properties/${propId}`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ ...prop, featured: newFeatured })
+    });
+    const json = await res.json();
+    if (json.success) {
+      prop.featured = newFeatured;
+      renderPropertiesTable();
+      showToast(newFeatured ? 'تم تمييز العقار بنجاح في الصفحة الأولى ⭐' : 'تم إلغاء تمييز العقار', 'success');
+    } else {
+      showToast(json.message || 'خطأ في التعديل', 'error');
+    }
+  } catch (err) {
+    console.error('Failed to toggle featured:', err);
+    showToast('خطأ في الاتصال بالخادم', 'error');
+  }
+}
+
+// Quick Property Inspection & Review Modal
+function openQuickReviewModal(propId) {
+  const prop = adminState.properties.find(p => p.id === propId);
+  if (!prop) return;
+
+  const modal = document.getElementById('quickReviewModal');
+  const reviewBody = document.getElementById('reviewModalBody');
+  const idEl = document.getElementById('reviewModalId');
+
+  if (idEl) idEl.textContent = `الكود: ${prop.id}`;
+
+  const title = getPropText(prop.title);
+  const desc = getPropText(prop.description);
+  const district = getPropText(prop.location?.district);
+  const address = getPropText(prop.location?.address);
+  const allMedia = [...(prop.images || []), ...(prop.videos || [])];
+  const coverImg = (prop.images || []).find(url => !/\.(mp4|mov|webm|avi|mkv)(\?.*)?$/i.test(url))
+    || prop.images?.[0]
+    || 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c';
+
+  let statusBadge = `<span class="badge-tag badge-sale">${t('status_for_sale')}</span>`;
+  if (prop.status === 'for-rent') statusBadge = `<span class="badge-tag badge-rent">${t('status_for_rent')}</span>`;
+  else if (prop.status === 'furnished-rent') statusBadge = `<span class="badge-tag badge-gold">${t('status_furnished_rent')}</span>`;
+
+  if (reviewBody) {
+    reviewBody.innerHTML = `
+      <div style="display: grid; grid-template-columns: 240px 1fr; gap: 1.5rem; align-items: start; margin-bottom: 1.5rem;">
+        <div style="position: relative; border-radius: 12px; overflow: hidden; height: 180px; box-shadow: 0 8px 24px rgba(0,0,0,0.4); border: 1px solid rgba(212,175,55,0.2);">
+          <img src="${coverImg}" alt="${title}" style="width: 100%; height: 100%; object-fit: cover;" />
+          <div style="position: absolute; top: 8px; right: 8px;">${statusBadge}</div>
+          <div style="position: absolute; bottom: 8px; left: 8px; background: rgba(0,0,0,0.7); backdrop-filter: blur(6px); padding: 3px 8px; border-radius: 6px; font-size: 0.72rem; color: #fff;">
+            <i class="fas fa-photo-video"></i> ${allMedia.length} وسائط
+          </div>
+        </div>
+        <div>
+          <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 0.5rem; margin-bottom: 0.5rem;">
+            <h4 style="font-size: 1.15rem; font-weight: 700; color: #fff; line-height: 1.4;">${title}</h4>
+            <div style="font-size: 1.25rem; font-weight: 800; color: var(--admin-gold-light); white-space: nowrap;">${formatPrice(prop.price)}</div>
+          </div>
+          <div style="color: var(--text-dim); font-size: 0.85rem; margin-bottom: 0.75rem;">
+            <i class="fas fa-map-marker-alt" style="color: var(--admin-gold);"></i> ${district} ${address ? '• ' + address : ''}
+          </div>
+          <p style="font-size: 0.85rem; color: var(--text-dim); line-height: 1.6; max-height: 70px; overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical;">
+            ${desc || 'لا يوجد وصف تفصيلي إضافي متاح لهذا العقار.'}
+          </p>
+        </div>
+      </div>
+
+      <!-- Specs Pills Grid -->
+      <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.75rem; background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06); padding: 1rem; border-radius: 12px; margin-bottom: 1.5rem; text-align: center;">
+        <div>
+          <div style="font-size: 0.75rem; color: var(--text-dim); margin-bottom: 0.25rem;">${t('spec_area')}</div>
+          <strong style="color: #fff; font-size: 0.95rem;">${prop.specs?.area_sqm || 0} ${t('spec_sqm')}</strong>
+        </div>
+        <div>
+          <div style="font-size: 0.75rem; color: var(--text-dim); margin-bottom: 0.25rem;">${t('spec_bedrooms')}</div>
+          <strong style="color: #fff; font-size: 0.95rem;">${prop.specs?.bedrooms || 0}</strong>
+        </div>
+        <div>
+          <div style="font-size: 0.75rem; color: var(--text-dim); margin-bottom: 0.25rem;">${t('spec_bathrooms')}</div>
+          <strong style="color: #fff; font-size: 0.95rem;">${prop.specs?.bathrooms || 0}</strong>
+        </div>
+        <div>
+          <div style="font-size: 0.75rem; color: var(--text-dim); margin-bottom: 0.25rem;">${t('spec_floors')}</div>
+          <strong style="color: #fff; font-size: 0.95rem;">${prop.specs?.floors || 1}</strong>
+        </div>
+      </div>
+
+      <!-- Quick Action Controls -->
+      <div style="display: flex; gap: 0.75rem; justify-content: flex-end; flex-wrap: wrap;">
+        <button type="button" class="btn-luxury" style="padding: 0.6rem 1.2rem; font-size: 0.85rem;" onclick="closeAdminModals(); openEditPropertyModal('${prop.id}');">
+          <i class="fas fa-edit"></i> تعديل العقار
+        </button>
+        <a href="/index.html#property-${prop.id}" target="_blank" class="btn-luxury" style="padding: 0.6rem 1.2rem; font-size: 0.85rem; background: rgba(59, 130, 246, 0.15); border-color: rgba(59, 130, 246, 0.4); color: #60a5fa;">
+          <i class="fas fa-external-link-alt"></i> مشاهدة في الموقع الرئيسي
+        </a>
+      </div>
+    `;
+  }
+
+  if (modal) modal.classList.add('active');
 }
 
 // ==========================================================================
@@ -423,6 +590,13 @@ function openAddPropertyModal() {
     cb.checked = false;
   });
 
+  document.querySelectorAll('.preset-chip').forEach(c => c.classList.remove('active'));
+
+  const existingContainer = document.getElementById('existingMediaContainer');
+  const existingGrid = document.getElementById('existingMediaGrid');
+  if (existingContainer) existingContainer.style.display = 'none';
+  if (existingGrid) existingGrid.innerHTML = '';
+
   const modal = document.getElementById('propertyAdminModal');
   if (modal) modal.classList.add('active');
 }
@@ -467,8 +641,97 @@ function openEditPropertyModal(propId) {
     cb.checked = Array.isArray(prop.amenities) && prop.amenities.includes(cb.value);
   });
 
+  // Highlight active chips if match
+  document.querySelectorAll('#compoundPresetChips .preset-chip').forEach(chip => {
+    chip.classList.toggle('active', chip.dataset.ar === prop.location?.district?.ar);
+  });
+  document.querySelectorAll('#badgePresetChips .preset-chip').forEach(chip => {
+    chip.classList.toggle('active', chip.dataset.ar === prop.badge?.ar);
+  });
+
+  // Render visual media manager for existing photos
+  renderExistingMediaManager(prop);
+
   const modal = document.getElementById('propertyAdminModal');
   if (modal) modal.classList.add('active');
+}
+
+// Visual Media Manager in Edit Mode
+function renderExistingMediaManager(prop) {
+  const container = document.getElementById('existingMediaContainer');
+  const grid = document.getElementById('existingMediaGrid');
+  if (!container || !grid) return;
+
+  const images = prop.images || [];
+  const videos = prop.videos || [];
+  const allMedia = [
+    ...images.map(url => ({ url, type: 'image' })),
+    ...videos.map(url => ({ url, type: 'video' }))
+  ];
+
+  if (allMedia.length === 0) {
+    container.style.display = 'none';
+    grid.innerHTML = '';
+    return;
+  }
+
+  container.style.display = 'block';
+  grid.innerHTML = allMedia.map((item, idx) => {
+    const isCover = (idx === 0 && item.type === 'image');
+    return `
+      <div class="media-manage-item ${isCover ? 'is-cover' : ''}" data-index="${idx}">
+        ${item.type === 'video'
+          ? `<video src="${item.url}" muted></video><div class="media-type-badge"><i class="fas fa-video"></i></div>`
+          : `<img src="${item.url}" alt="thumb" loading="lazy" /><div class="media-type-badge"><i class="fas fa-image"></i></div>`
+        }
+        <div class="media-manage-actions">
+          ${!isCover ? `
+            <button type="button" class="btn-media-action cover-btn" onclick="setAsCoverImage(${idx})" title="تعيين كصورة غلاف رئيسية">
+              <i class="fas fa-star"></i> غلاف
+            </button>
+          ` : '<span class="cover-badge"><i class="fas fa-check"></i> غلاف</span>'}
+          <button type="button" class="btn-media-action del-btn" onclick="removeExistingMediaItem(${idx})" title="حذف هذه الصورة">
+            <i class="fas fa-trash-alt"></i>
+          </button>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function setAsCoverImage(index) {
+  const form = document.getElementById('propertyAdminForm');
+  if (!form) return;
+  const lines = (form.images.value || '').split('\n').map(l => l.trim()).filter(Boolean);
+  if (index >= 0 && index < lines.length) {
+    const item = lines.splice(index, 1)[0];
+    lines.unshift(item);
+    form.images.value = lines.join('\n');
+    const prop = adminState.properties.find(p => p.id === adminState.editingPropertyId);
+    if (prop) {
+      prop.images = lines.filter(url => !/\.(mp4|mov|webm|avi|mkv)(\?.*)?$/i.test(url));
+      prop.videos = lines.filter(url => /\.(mp4|mov|webm|avi|mkv)(\?.*)?$/i.test(url));
+      renderExistingMediaManager(prop);
+    }
+    showToast('تم تعيين الصورة كغلاف رئيسي للعقار ⭐', 'success');
+  }
+}
+
+function removeExistingMediaItem(index) {
+  const form = document.getElementById('propertyAdminForm');
+  if (!form) return;
+  const lines = (form.images.value || '').split('\n').map(l => l.trim()).filter(Boolean);
+  if (index >= 0 && index < lines.length) {
+    lines.splice(index, 1);
+    form.images.value = lines.join('\n');
+    const prop = adminState.properties.find(p => p.id === adminState.editingPropertyId);
+    if (prop) {
+      prop.images = lines.filter(url => !/\.(mp4|mov|webm|avi|mkv)(\?.*)?$/i.test(url));
+      prop.videos = lines.filter(url => /\.(mp4|mov|webm|avi|mkv)(\?.*)?$/i.test(url));
+      renderExistingMediaManager(prop);
+    }
+    showToast('تمت إزالة الوسيط من العقار', 'warning');
+  }
 }
 
 function initAdminForms() {
@@ -476,6 +739,58 @@ function initAdminForms() {
   if (form) {
     form.addEventListener('submit', handleSaveProperty);
   }
+
+  // Compound Preset Chips
+  document.querySelectorAll('#compoundPresetChips .preset-chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+      if (form) {
+        form.district_ar.value = chip.dataset.ar || '';
+        form.district_en.value = chip.dataset.en || '';
+        document.querySelectorAll('#compoundPresetChips .preset-chip').forEach(c => c.classList.remove('active'));
+        chip.classList.add('active');
+      }
+    });
+  });
+
+  // Badge Preset Chips
+  document.querySelectorAll('#badgePresetChips .preset-chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+      if (form) {
+        form.badge_ar.value = chip.dataset.ar || '';
+        form.badge_en.value = chip.dataset.en || '';
+        document.querySelectorAll('#badgePresetChips .preset-chip').forEach(c => c.classList.remove('active'));
+        chip.classList.add('active');
+      }
+    });
+  });
+
+  // Live Search Toolbar
+  const searchInput = document.getElementById('adminPropSearch');
+  if (searchInput) {
+    searchInput.addEventListener('input', (e) => {
+      adminState.filters.search = e.target.value;
+      renderPropertiesTable();
+    });
+  }
+
+  // Compound Filter Dropdown
+  const compFilter = document.getElementById('adminCompoundFilter');
+  if (compFilter) {
+    compFilter.addEventListener('change', (e) => {
+      adminState.filters.compound = e.target.value;
+      renderPropertiesTable();
+    });
+  }
+
+  // Status Filter Tabs
+  document.querySelectorAll('#adminStatusTabs .admin-status-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('#adminStatusTabs .admin-status-tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      adminState.filters.status = tab.dataset.status || 'all';
+      renderPropertiesTable();
+    });
+  });
 
   // Close modals on click outside
   document.querySelectorAll('.admin-modal-backdrop').forEach(modal => {
@@ -657,17 +972,30 @@ function closeAdminModals() {
 }
 
 // ==========================================================================
-// Helper: Format Price in EGP
+// Helper: Format Price in EGP (Strictly Egyptian Pounds AR/EN)
 // ==========================================================================
 function formatPrice(amount) {
-  if (!amount && amount !== 0) return '0 ج.م';
-  const num = Number(amount);
-  if (isNaN(num)) return '0 ج.م';
-  if (num >= 1_000_000) {
-    const millions = (num / 1_000_000).toFixed(2).replace(/\.?0+$/, '');
-    return `${millions} مليون ج.م`;
+  if (typeof window.i18nState !== 'undefined' && typeof window.formatPrice === 'function' && window.formatPrice !== formatPrice) {
+    return window.formatPrice(amount);
   }
-  return num.toLocaleString('ar-EG') + ' ج.م';
+  const lang = document.documentElement.lang || 'ar';
+  if (!amount && amount !== 0) return (lang === 'ar' ? '0 ج.م' : '0 EGP');
+  const num = Number(amount);
+  if (isNaN(num)) return (lang === 'ar' ? '0 ج.م' : '0 EGP');
+
+  if (lang === 'en') {
+    if (num >= 1_000_000) {
+      const millions = (num / 1_000_000).toFixed(2).replace(/\.?0+$/, '');
+      return `${millions}M EGP`;
+    }
+    return `${num.toLocaleString('en-US')} EGP`;
+  } else {
+    if (num >= 1_000_000) {
+      const millions = (num / 1_000_000).toFixed(2).replace(/\.?0+$/, '');
+      return `${millions} مليون ج.م`;
+    }
+    return `${num.toLocaleString('ar-EG')} ج.م`;
+  }
 }
 
 // ==========================================================================
